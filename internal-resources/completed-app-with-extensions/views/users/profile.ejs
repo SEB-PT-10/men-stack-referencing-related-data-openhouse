@@ -1,0 +1,32 @@
+<%- include('../partials/head') %>
+<body>
+  <%- include('../partials/navbar') %>
+  <main class="container">
+    <h1>My Profile</h1>
+
+    <h2>My Listings</h2>
+    <p>Number of listings: <%= myListings.length %></p>
+    <ul class="grid-3">
+      <% myListings.forEach((listing) => { %>
+        <li class="card">
+          <h3><%= listing.streetAddress %></h3>
+          <p><%= listing.city %></p>
+          <a href="/listings/<%= listing._id %>">View Details</a>
+        </li>
+      <% }) %>
+    </ul>
+
+    <h2>My Favourites</h2>
+    <p>Number of favourites: <%= myFavoriteListings.length %></p>
+    <ul class="grid-3">
+      <% myFavoriteListings.forEach((listing) => { %>
+        <li class="card">
+          <h3><%= listing.streetAddress %></h3>
+          <p><%= listing.city %></p>
+          <a href="/listings/<%= listing._id %>">View Details</a>
+        </li>
+      <% }) %>
+    </ul>
+  </main>
+</body>
+</html>

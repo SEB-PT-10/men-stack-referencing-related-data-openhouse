@@ -1,0 +1,81 @@
+<%- include('../partials/head') %>
+<body>
+  <%- include('../partials/navbar') %>
+  <main class="container">
+    <p><a href="/listings">Back to Listings</a></p>
+    <article class="card">
+      <h1><%= listing.streetAddress %></h1>
+      <p>City: <%= listing.city %></p>
+      <p>Price: <%= listing.price.toLocaleString('en-BH', { style: 'currency', currency: 'BHD', minimumFractionDigits: 3, maximumFractionDigits: 3 }) %></p>
+      <p>Size: <%= listing.size %> m²</p>
+
+      <% if (listing.owner) { %>
+        <p>Listed by <%= listing.owner.username %></p>
+      <% } else { %>
+        <p>Owner unavailable</p>
+      <% } %>
+
+      <% if (isOwner) { %>
+        <p>You own this listing.</p>
+        <div class="row">
+          <a href="/listings/<%= listing._id %>/edit" class="btn">Edit Listing</a>
+          <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST">
+            <button type="submit" class="btn-danger">Delete Listing</button>
+          </form>
+        </div>
+      <% } %>
+
+      <h2>Favourites</h2>
+      <p>Saved by <%= listing.favoritedByUsers.length %> users.</p>
+      
+      <% if (userHasFavorited) { %>
+        <p>This listing is in your favourites.</p>
+      <form
+        action="/listings/<%= listing._id %>/favorites?_method=DELETE"
+        method="POST"
+      >
+        <button type="submit">Remove from Favourites</button>
+      </form>
+      <% } else { %>
+        <form action="/listings/<%= listing._id %>/favorites" method="POST">
+          <button type="submit">Add to Favourites</button>
+        </form>
+      <% } %>
+    </article>
+
+<section>
+  <h2>Questions about this property</h2>
+
+  <form
+    action="/listings/<%= listing._id %>/questions"
+    method="POST"
+    class="loading-form"
+  >
+    <label for="question-text">Ask a question</label>
+    <textarea id="question-text" name="text" required></textarea>
+    <button type="submit">Ask Question</button>
+    <p class="loading-message" role="status" hidden>
+      <span class="spinner" aria-hidden="true"></span>
+      Posting question…
+    </p>
+  </form>
+
+  <h3>Questions from users</h3>
+  <% if (listing.questions.length === 0) { %>
+    <p>No questions yet.</p>
+  <% } else { %>
+    <% listing.questions.forEach((question) => { %>
+      <article class="card">
+        <p><%= question.text %></p>
+        <% if (question.author) { %>
+          <p>Asked by <%= question.author.username %></p>
+        <% } else { %>
+          <p>Author unavailable</p>
+        <% } %>
+      </article>
+    <% }) %>
+  <% } %>
+</section>
+  </main>
+</body>
+</html>

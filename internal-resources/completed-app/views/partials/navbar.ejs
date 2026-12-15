@@ -1,0 +1,16 @@
+<nav class="navbar" aria-label="Main navigation">
+  <a href="/">Open House</a>
+
+  <div class="row">
+    <% if (user) { %>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/listings">Listings</a>
+      <form action="/auth/signout?_method=DELETE" method="POST">
+        <button type="submit">Sign Out</button>
+      </form>
+    <% } else { %>
+      <a href="/auth/signup">Sign Up</a>
+      <a href="/auth/signin">Sign In</a>
+    <% } %>
+  </div>
+</nav>

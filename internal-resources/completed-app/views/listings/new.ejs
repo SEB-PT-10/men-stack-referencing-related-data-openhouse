@@ -1,0 +1,31 @@
+<%- include('../partials/head') %>
+<body>
+  <%- include('../partials/navbar') %>
+  <main class="container container-small">
+    <section class="card">
+      <h1>Add a Listing</h1>
+      <%- include('../partials/error-message') %>
+      <form action="/listings" method="POST" class="loading-form">
+        <label for="street-address">Street Address</label>
+        <input type="text" id="street-address" name="streetAddress" value="<%= formData.streetAddress %>" required>
+        
+        <label for="city">City</label>
+        <input type="text" id="city" name="city" value="<%= formData.city %>" required>
+        
+        <label for="price">Price (BHD)</label>
+        <input type="number" id="price" name="price" value="<%= formData.price %>" min="0" step="0.001" required>
+        
+        <label for="size">Size (m²)</label>
+        <input type="number" id="size" name="size" value="<%= formData.size %>" min="0" step="0.01" required>
+        <button type="submit">Add Listing</button>
+
+        <p class="loading-message" role="status" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          Saving listing…
+        </p>
+      </form>
+    </section>
+    <p><a href="/listings">Back to Listings</a></p>
+  </main>
+</body>
+</html>

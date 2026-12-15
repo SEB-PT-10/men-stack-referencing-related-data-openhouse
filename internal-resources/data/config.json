@@ -1,0 +1,515 @@
+{
+  "org": {
+    "friendlyName": "Modular Curriculum All Courses",
+    "name": "modular-curriculum-all-courses"
+  },
+  "repo": {
+    "friendlyName": "MEN Stack Referencing Related Data - Openhouse",
+    "name": "men-stack-referencing-related-data-openhouse",
+    "type": "Lesson",
+    "about": "",
+    "starterCode": "",
+    "solutionCode": "",
+    "deployedSite": ""
+  },
+  "courses": [
+    {
+      "name": "fallback",
+      "courseAcronym": "",
+      "courseFullName": "",
+      "logoUrl": "",
+      "microlessons": [
+        {
+          "friendlyName": "Setup",
+          "dirName": "setup",
+          "type": "Content",
+          "skill": "start Open House from the completed MEN auth template",
+          "learningObjective": "By the end of this lesson, students will be able to start Open House from the completed MEN auth template.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Prepare the Shared Layout",
+          "dirName": "prepare-the-shared-layout",
+          "type": "Content",
+          "skill": "update the existing auth views with a stylesheet and shared navigation",
+          "learningObjective": "By the end of this lesson, students will be able to update the existing auth views with a stylesheet and shared navigation.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Prepare the Auth Forms",
+          "dirName": "prepare-the-auth-forms",
+          "type": "Content",
+          "skill": "reuse a card and simple form styles on the existing auth pages",
+          "learningObjective": "By the end of this lesson, students will be able to reuse a card and simple form styles on the existing auth pages.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Concepts",
+          "dirName": "concepts",
+          "type": "Content",
+          "skill": "explain ownership and plan relationships between users and listings",
+          "learningObjective": "By the end of this lesson, students will be able to explain ownership and plan relationships between users and listings.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Build the Listing Model",
+          "dirName": "build-the-listing-model",
+          "type": "Content",
+          "skill": "create a listing schema that references its owner",
+          "learningObjective": "By the end of this lesson, students will be able to create a listing schema that references its owner.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Build and Use the Listings Controller",
+          "dirName": "build-and-use-the-listings-controller",
+          "type": "Content",
+          "skill": "connect a protected route to a named controller function and view",
+          "learningObjective": "By the end of this lesson, students will be able to connect a protected route to a named controller function and view.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Build the New Page",
+          "dirName": "build-the-new-page",
+          "type": "Content",
+          "skill": "reuse the auth-form layout for creating a listing",
+          "learningObjective": "By the end of this lesson, students will be able to reuse the auth-form layout for creating a listing.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Build Create Functionality",
+          "dirName": "build-create-functionality",
+          "type": "Content",
+          "skill": "save form fields and the signed-in owner in a new listing",
+          "learningObjective": "By the end of this lesson, students will be able to save form fields and the signed-in owner in a new listing.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Handle Errors and Show Alerts",
+          "dirName": "handle-errors",
+          "type": "Content",
+          "skill": "validate form data and send useful error responses with appropriate status codes",
+          "learningObjective": "By the end of this lesson, students will be able to validate form data and send useful error responses with appropriate status codes.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Add a Loading State",
+          "dirName": "add-a-loading-state",
+          "type": "Content",
+          "skill": "show a spinner while an ordinary HTML form submits",
+          "learningObjective": "By the end of this lesson, students will be able to show a spinner while an ordinary HTML form submits.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Display Listings and Their Owners",
+          "dirName": "add-index-functionality-to-the-listings-landing-page",
+          "type": "Content",
+          "skill": "use populate to display referenced owner information in a card grid",
+          "learningObjective": "By the end of this lesson, students will be able to use populate to display referenced owner information in a card grid.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Build the Show Page",
+          "dirName": "build-the-show-page",
+          "type": "Content",
+          "skill": "find one listing and handle a missing result before displaying its details",
+          "learningObjective": "By the end of this lesson, students will be able to find one listing and handle a missing result before displaying its details.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Delete a Listing",
+          "dirName": "build-delete-functionality",
+          "type": "Content",
+          "skill": "check ownership on the server before deleting a listing",
+          "learningObjective": "By the end of this lesson, students will be able to check ownership on the server before deleting a listing.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Build the Edit Page",
+          "dirName": "build-the-edit-page",
+          "type": "Content",
+          "skill": "reuse the new form to display an owner-only edit form with existing values",
+          "learningObjective": "By the end of this lesson, students will be able to reuse the new form to display an owner-only edit form with existing values.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Update a Listing",
+          "dirName": "build-update-functionality",
+          "type": "Content",
+          "skill": "save permitted changes and preserve submitted values when validation fails",
+          "learningObjective": "By the end of this lesson, students will be able to save permitted changes and preserve submitted values when validation fails.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Add Favourites to the Listing Schema",
+          "dirName": "add-favorites-to-the-listing-schema",
+          "type": "Content",
+          "skill": "store multiple user references in an array",
+          "learningObjective": "By the end of this lesson, students will be able to store multiple user references in an array.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Favourite a Listing",
+          "dirName": "add-favorites-functionality-to-the-show-page",
+          "type": "Content",
+          "skill": "add the signed-in user to a reference array without duplicate entries",
+          "learningObjective": "By the end of this lesson, students will be able to add the signed-in user to a reference array without duplicate entries.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Unfavourite a Listing",
+          "dirName": "add-unfavorite-functionality-to-the-show-page",
+          "type": "Content",
+          "skill": "remove the signed-in user from a reference array",
+          "learningObjective": "By the end of this lesson, students will be able to remove the signed-in user from a reference array.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Wrap Up",
+          "dirName": "wrap-up",
+          "type": "Content",
+          "skill": "trace a listing request and check the completed core application",
+          "learningObjective": "By the end of this lesson, students will be able to trace a listing request and check the completed core application.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Add Questions to Listings",
+          "dirName": "embed-questions-in-listings",
+          "type": "Level Up content",
+          "skill": "embed questions while referencing their authors",
+          "learningObjective": "By the end of this lesson, students will be able to embed questions while referencing their authors.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Format Prices in BHD",
+          "dirName": "formatting-currency",
+          "type": "Level Up content",
+          "skill": "format a number for display without changing its stored value",
+          "learningObjective": "By the end of this lesson, students will be able to format a number for display without changing its stored value.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Build a Profile Page",
+          "dirName": "viewing-a-users-favorite-listings",
+          "type": "Level Up content",
+          "skill": "query listings owned or favourited by the signed-in user",
+          "learningObjective": "By the end of this lesson, students will be able to query listings owned or favourited by the signed-in user.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        }
+      ],
+      "isHeaderShown": true,
+      "isHeaderModuleNavShown": true,
+      "isHeaderHomeNavShown": true,
+      "isHeaderMicrolessonNavShown": true,
+      "isHeaderMicrolessonVideoLinkShown": true,
+      "isHeaderNavSettingsShown": true,
+      "isFooterCopyrightShown": true,
+      "isFooterLessonNavShown": true,
+      "isStickyNavSettingShown": true,
+      "isStickyNavAllowed": true,
+      "isFixedNavAllowed": true,
+      "isStickyNavDefault": true,
+      "isStickyNavForcedDefault": false,
+      "isFixedNavForcedDefault": false,
+      "isDarkModeSettingShown": true,
+      "isDarkModeAllowed": true,
+      "isLightModeAllowed": true,
+      "isLightModeDefault": true,
+      "isLightModeForcedDefault": false,
+      "isDarkModeForcedDefault": false,
+      "isActivityTimeShown": true
+    },
+    {
+      "name": "fallback",
+      "courseAcronym": "",
+      "courseFullName": "",
+      "logoUrl": "",
+      "microlessons": [
+        {
+          "friendlyName": "Setup",
+          "dirName": "setup",
+          "type": "Content",
+          "skill": "start Open House from the completed MEN auth template",
+          "learningObjective": "By the end of this lesson, students will be able to start Open House from the completed MEN auth template.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Prepare the Shared Layout",
+          "dirName": "prepare-the-shared-layout",
+          "type": "Content",
+          "skill": "update the existing auth views with a stylesheet and shared navigation",
+          "learningObjective": "By the end of this lesson, students will be able to update the existing auth views with a stylesheet and shared navigation.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Prepare the Auth Forms",
+          "dirName": "prepare-the-auth-forms",
+          "type": "Content",
+          "skill": "reuse a card and simple form styles on the existing auth pages",
+          "learningObjective": "By the end of this lesson, students will be able to reuse a card and simple form styles on the existing auth pages.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Concepts",
+          "dirName": "concepts",
+          "type": "Content",
+          "skill": "explain ownership and plan relationships between users and listings",
+          "learningObjective": "By the end of this lesson, students will be able to explain ownership and plan relationships between users and listings.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Build the Listing Model",
+          "dirName": "build-the-listing-model",
+          "type": "Content",
+          "skill": "create a listing schema that references its owner",
+          "learningObjective": "By the end of this lesson, students will be able to create a listing schema that references its owner.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Build and Use the Listings Controller",
+          "dirName": "build-and-use-the-listings-controller",
+          "type": "Content",
+          "skill": "connect a protected route to a named controller function and view",
+          "learningObjective": "By the end of this lesson, students will be able to connect a protected route to a named controller function and view.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Build the New Page",
+          "dirName": "build-the-new-page",
+          "type": "Content",
+          "skill": "reuse the auth-form layout for creating a listing",
+          "learningObjective": "By the end of this lesson, students will be able to reuse the auth-form layout for creating a listing.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Build Create Functionality",
+          "dirName": "build-create-functionality",
+          "type": "Content",
+          "skill": "save form fields and the signed-in owner in a new listing",
+          "learningObjective": "By the end of this lesson, students will be able to save form fields and the signed-in owner in a new listing.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Handle Errors and Show Alerts",
+          "dirName": "handle-errors",
+          "type": "Content",
+          "skill": "validate form data and send useful error responses with appropriate status codes",
+          "learningObjective": "By the end of this lesson, students will be able to validate form data and send useful error responses with appropriate status codes.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Add a Loading State",
+          "dirName": "add-a-loading-state",
+          "type": "Content",
+          "skill": "show a spinner while an ordinary HTML form submits",
+          "learningObjective": "By the end of this lesson, students will be able to show a spinner while an ordinary HTML form submits.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Display Listings and Their Owners",
+          "dirName": "add-index-functionality-to-the-listings-landing-page",
+          "type": "Content",
+          "skill": "use populate to display referenced owner information in a card grid",
+          "learningObjective": "By the end of this lesson, students will be able to use populate to display referenced owner information in a card grid.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Build the Show Page",
+          "dirName": "build-the-show-page",
+          "type": "Content",
+          "skill": "find one listing and handle a missing result before displaying its details",
+          "learningObjective": "By the end of this lesson, students will be able to find one listing and handle a missing result before displaying its details.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Delete a Listing",
+          "dirName": "build-delete-functionality",
+          "type": "Content",
+          "skill": "check ownership on the server before deleting a listing",
+          "learningObjective": "By the end of this lesson, students will be able to check ownership on the server before deleting a listing.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Build the Edit Page",
+          "dirName": "build-the-edit-page",
+          "type": "Content",
+          "skill": "reuse the new form to display an owner-only edit form with existing values",
+          "learningObjective": "By the end of this lesson, students will be able to reuse the new form to display an owner-only edit form with existing values.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Update a Listing",
+          "dirName": "build-update-functionality",
+          "type": "Content",
+          "skill": "save permitted changes and preserve submitted values when validation fails",
+          "learningObjective": "By the end of this lesson, students will be able to save permitted changes and preserve submitted values when validation fails.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Add Favourites to the Listing Schema",
+          "dirName": "add-favorites-to-the-listing-schema",
+          "type": "Content",
+          "skill": "store multiple user references in an array",
+          "learningObjective": "By the end of this lesson, students will be able to store multiple user references in an array.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Favourite a Listing",
+          "dirName": "add-favorites-functionality-to-the-show-page",
+          "type": "Content",
+          "skill": "add the signed-in user to a reference array without duplicate entries",
+          "learningObjective": "By the end of this lesson, students will be able to add the signed-in user to a reference array without duplicate entries.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Unfavourite a Listing",
+          "dirName": "add-unfavorite-functionality-to-the-show-page",
+          "type": "Content",
+          "skill": "remove the signed-in user from a reference array",
+          "learningObjective": "By the end of this lesson, students will be able to remove the signed-in user from a reference array.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Wrap Up",
+          "dirName": "wrap-up",
+          "type": "Content",
+          "skill": "trace a listing request and check the completed core application",
+          "learningObjective": "By the end of this lesson, students will be able to trace a listing request and check the completed core application.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Add Questions to Listings",
+          "dirName": "embed-questions-in-listings",
+          "type": "Level Up content",
+          "skill": "embed questions while referencing their authors",
+          "learningObjective": "By the end of this lesson, students will be able to embed questions while referencing their authors.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Format Prices in BHD",
+          "dirName": "formatting-currency",
+          "type": "Level Up content",
+          "skill": "format a number for display without changing its stored value",
+          "learningObjective": "By the end of this lesson, students will be able to format a number for display without changing its stored value.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        },
+        {
+          "friendlyName": "Build a Profile Page",
+          "dirName": "viewing-a-users-favorite-listings",
+          "type": "Level Up content",
+          "skill": "query listings owned or favourited by the signed-in user",
+          "learningObjective": "By the end of this lesson, students will be able to query listings owned or favourited by the signed-in user.",
+          "videoUrl": "",
+          "videoLengthInMinutes": 0,
+          "estimatedDeliveryTimeInMinutes": 0
+        }
+      ],
+      "isHeaderShown": true,
+      "isHeaderModuleNavShown": true,
+      "isHeaderHomeNavShown": true,
+      "isHeaderMicrolessonNavShown": true,
+      "isHeaderMicrolessonVideoLinkShown": true,
+      "isHeaderNavSettingsShown": true,
+      "isFooterCopyrightShown": true,
+      "isFooterLessonNavShown": true,
+      "isStickyNavSettingShown": true,
+      "isStickyNavAllowed": true,
+      "isFixedNavAllowed": true,
+      "isStickyNavDefault": true,
+      "isStickyNavForcedDefault": false,
+      "isFixedNavForcedDefault": false,
+      "isDarkModeSettingShown": true,
+      "isDarkModeAllowed": true,
+      "isLightModeAllowed": true,
+      "isLightModeDefault": true,
+      "isLightModeForcedDefault": false,
+      "isDarkModeForcedDefault": false,
+      "isActivityTimeShown": true
+    }
+  ]
+}

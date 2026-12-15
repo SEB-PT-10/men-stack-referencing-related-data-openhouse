@@ -1,0 +1,29 @@
+<%- include('../partials/head') %>
+<body>
+  <%- include('../partials/navbar') %>
+  <main class="container">
+    <h1>Property Listings</h1>
+    <a href="/listings/new" class="btn">Add Listing</a>
+
+    <% if (listings.length === 0) { %>
+      <p>No listings yet. Add the first one.</p>
+    <% } else { %>
+      <ul class="grid-3">
+        <% listings.forEach((listing) => { %>
+          <li class="card">
+            <h2><%= listing.streetAddress %></h2>
+            <p><%= listing.city %></p>
+            <p><%= listing.price.toLocaleString('en-BH', { style: 'currency', currency: 'BHD', minimumFractionDigits: 3, maximumFractionDigits: 3 }) %></p>
+            <% if (listing.owner) { %>
+              <p>Listed by <%= listing.owner.username %></p>
+            <% } else { %>
+              <p>Owner unavailable</p>
+            <% } %>
+            <a href="/listings/<%= listing._id %>" class="btn">View Details</a>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<%- include('./partials/head') %>
+<body>
+  <%- include('./partials/navbar') %>
+
+  <main class="container">
+    <% if (user) { %>
+      <h1>Welcome, <%= user.username %>!</h1>
+      <p>Manage your account and explore Open House.</p>
+      <a href="/dashboard" class="btn">View Dashboard</a>
+    <% } else { %>
+      <h1>Welcome to Open House</h1>
+      <p>Create an account to browse and manage property listings.</p>
+      <div class="row">
+        <a href="/auth/signup" class="btn">Create an Account</a>
+        <a href="/auth/signin">Sign In</a>
+      </div>
+    <% } %>
+  </main>
+</body>
+</html>
