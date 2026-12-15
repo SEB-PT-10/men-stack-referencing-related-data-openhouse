@@ -31,6 +31,10 @@ Build a property-listing app from our completed MEN auth template. We will refer
 | [Favourite a Listing](./add-favorites-functionality-to-the-show-page/README.md) | Add the signed-in user to a reference array without duplicate entries |
 | [Unfavourite a Listing](./add-unfavorite-functionality-to-the-show-page/README.md) | Remove the signed-in user from a reference array |
 | [Wrap Up](./wrap-up/README.md) | Trace a listing request and check the completed core application |
+
+
+| Level Up 🚀 | Skills |
+| --- | --- |
 | [Optional: Add Questions to Listings](./embed-questions-in-listings/README.md) | Embed questions while referencing their authors |
 | [Optional: Format Prices in BHD](./formatting-currency/README.md) | Format a number for display without changing its stored value |
 | [Optional: Build a Profile Page](./viewing-a-users-favorite-listings/README.md) | Query listings owned or favourited by the signed-in user |
