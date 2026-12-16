@@ -23,8 +23,10 @@ Questions, currency formatting, and a profile page are optional extensions at th
 | Model | Fields |
 | --- | --- |
 | User — already built | `username`, `password` |
-| Listing | `streetAddress`, `city`, `price`, `size`, `owner` |
+| Listing | `streetAddress`, `city`, `price`, `size`, `image`, `owner` |
 | Listing — added later | `favoritedByUsers` |
+
+<!-- might need to add reference to AI helper and questions? -->
 
 Use BHD for prices and square metres for size throughout this version of the app.
 
@@ -36,6 +38,8 @@ Use BHD for prices and square metres for size throughout this version of the app
 A **reference** stores another document's ID. The username stays in the User document; we do not copy it into every listing.
 
 **Authentication** asks, “Who is signed in?” **Authorization** asks, “May this user perform this action?” Signing in does not give someone permission to edit another person's listing.
+
+<!-- this needs to be a bit more guided by me -->
 
 ## 🎓 You Do: Plan before coding
 

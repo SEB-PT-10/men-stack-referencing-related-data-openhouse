@@ -37,6 +37,11 @@ const listingSchema = new mongoose.Schema({
     required: true,
     min: 0
   },
+  image: {
+    type: String,
+    required: true,
+    trim: true
+  },
   owner: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'User',
@@ -58,7 +63,3 @@ The familiar fields describe the property. The `owner` field is new:
 `trim: true` removes spaces at the beginning and end of text. A field containing only spaces becomes empty, so its required validation fails.
 
 > 💡 The form will not ask users to enter an owner ID. We will get it from the signed-in user's session.
-
-## 🎓 You Do: Predict the saved data
-
-Write an example listing for Manama. Identify which fields come from the form and which field must come from the session. Explain why storing the owner's username here would duplicate data.
