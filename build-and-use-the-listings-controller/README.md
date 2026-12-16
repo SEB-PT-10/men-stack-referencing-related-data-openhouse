@@ -5,14 +5,38 @@
 
 **Learning objective:** By the end of this lesson, students will be able to connect a protected route to a named controller function and view.
 
-Run:
+First we'll stub up a page to view all of the listings.  We haven't created any listings yet, so this page is more of a placeholder - we will update it AFTER we've finished the create functionality.
+
+We need a folder for our listings controller as well as a folder for our listings `ejs` files in `views`:
 
 ```bash
-mkdir -p views/listings
-touch controllers/listings.js views/listings/index.ejs
+mkdir views/listings
+touch controllers/listings.js
 ```
 
-## 1. Add a controller
+## 1. Add the view
+
+Create an `index.ejs` page in `views/listings`:
+
+```bash
+touch views/listings/index.ejs
+```
+
+Add to `views/listings/index.ejs`:
+
+```html
+<%- include('../partials/head') %>
+<body>
+  <%- include('../partials/navbar') %>
+  <main class="container">
+    <h1>Property Listings</h1>
+    <p>Our listings will appear here soon.</p>
+  </main>
+</body>
+</html>
+```
+
+## 2. Add a controller
 
 Add to `controllers/listings.js`:
 
@@ -30,7 +54,7 @@ module.exports = {
 
 We will use the model import when we read listings from the database.
 
-## 2. Connect the route
+## 3. Connect the route
 
 In `server.js`, import the controller with the other imports:
 
@@ -46,23 +70,8 @@ app.get('/listings', isSignedIn, listingsCtrl.index)
 
 We already have `isSignedIn` and `passUserToView`. Reuse them. Do not create duplicate middleware or session settings.
 
-## 3. Add the view
 
-Add to `views/listings/index.ejs`:
-
-```ejs
-<%- include('../partials/head') %>
-<body>
-  <%- include('../partials/navbar') %>
-  <main class="container">
-    <h1>Property Listings</h1>
-    <p>Our listings will appear here soon.</p>
-  </main>
-</body>
-</html>
-```
-
-Inside the signed-in branch of `views/partials/navbar.ejs`, add:
+Inside the signed-in branch of `views/partials/navbar.ejs`, add a link to our new listings page:
 
 ```html
 <a href="/listings">Listings</a>
