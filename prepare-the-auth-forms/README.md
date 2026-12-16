@@ -117,10 +117,15 @@ Replace `views/auth/sign-up.ejs` with:
 
 Keep `name="confirmPassword"`. Our controller uses that exact property name.
 
-## 🎓 You Do: Test the updated template
-
-Create an account named Fatima or Sara. Sign out, then sign in again. Click each label and confirm that its input receives focus. Submit an empty form and read the browser's message.
-
 > 💡 The `required` attribute helps users complete forms. Later, we will also handle invalid data on the server.
+
+#### A note on `auto-complete`
+
+`autocomplete="new-password"` tells the browser: **“The user is creating a new password.”**
+
+It helps prevent autofilling an existing password and may suggest a strong new one.
+
+- **Sign-up or password reset:** `autocomplete="new-password"`
+- **Sign-in:** `autocomplete="current-password"`
 
 The auth-template HTML preparation is complete. All five pages/partials we changed use the same stylesheet and navigation.
