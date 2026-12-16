@@ -128,6 +128,7 @@ Append to `public/style.css`:
 
 .navbar a {
   color: var(--white);
+  text-decoration: none;
 }
 
 button,
@@ -202,7 +203,7 @@ Replace `views/dashboard.ejs` with:
 </html>
 ```
 
-## 🎓 You Do: Check both navigation states
+## Check both navigation states
 
 1. Visit the home page while signed out. Check Sign Up and Sign In.
 2. Sign in. Check Dashboard and Sign Out.

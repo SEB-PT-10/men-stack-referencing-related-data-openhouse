@@ -55,7 +55,7 @@ textarea {
 
 Replace `views/auth/sign-in.ejs` with:
 
-```ejs
+```html
 <%- include('../partials/head') %>
 <body>
   <%- include('../partials/navbar') %>
@@ -86,7 +86,7 @@ We replaced the text labels and `<br>` elements with real `<label>` elements. Ea
 
 Replace `views/auth/sign-up.ejs` with:
 
-```ejs
+```html
 <%- include('../partials/head') %>
 <body>
   <%- include('../partials/navbar') %>
