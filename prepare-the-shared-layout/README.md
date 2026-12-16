@@ -197,7 +197,6 @@ Replace `views/dashboard.ejs` with:
   <main class="container">
     <h1><%= user.username %>'s Dashboard</h1>
     <p>You are signed in.</p>
-    <a href="/">Return Home</a>
   </main>
 </body>
 </html>

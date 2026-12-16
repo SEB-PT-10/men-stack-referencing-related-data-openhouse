@@ -36,6 +36,12 @@ Add to `views/listings/index.ejs`:
 </html>
 ```
 
+Inside the signed-in branch of `views/partials/navbar.ejs`, add a link to our new listings page:
+
+```html
+<a href="/listings">Listings</a>
+```
+
 ## 2. Add a controller
 
 Add to `controllers/listings.js`:
@@ -71,20 +77,11 @@ app.get('/listings', isSignedIn, listingsCtrl.index)
 We already have `isSignedIn` and `passUserToView`. Reuse them. Do not create duplicate middleware or session settings.
 
 
-Inside the signed-in branch of `views/partials/navbar.ejs`, add a link to our new listings page:
-
-```html
-<a href="/listings">Listings</a>
-```
-
-Add the same link to the dashboard below its paragraph. These URLs now lead to a real route.
+These URLs now lead to a real route.
 
 | Action | Method | URL | Controller |
 | --- | --- | --- | --- |
 | Index | GET | `/listings` | `index` |
 
-## 🎓 You Do: Follow the request
-
-Sign in and visit Listings. Identify the route, controller, and view used. Then sign out and type `/listings` directly. Confirm that the middleware sends you to Sign In.
 
 > 🧠 All listing routes in this lesson require sign-in. We will still add separate ownership checks for editing and deleting.
