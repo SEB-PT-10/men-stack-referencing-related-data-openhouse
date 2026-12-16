@@ -70,7 +70,7 @@ The `container` class keeps content away from the edges and limits the page widt
 
 Replace `views/partials/head.ejs` with:
 
-```ejs
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -87,7 +87,7 @@ The URL is `/style.css` because Express serves files from inside `public`. We do
 
 Add to `views/partials/navbar.ejs`:
 
-```ejs
+```html
 <nav class="navbar" aria-label="Main navigation">
   <a href="/">Open House</a>
 
@@ -160,7 +160,7 @@ button:hover,
 
 Replace `views/home.ejs` with:
 
-```ejs
+```html
 <%- include('./partials/head') %>
 <body>
   <%- include('./partials/navbar') %>
@@ -188,7 +188,7 @@ Sign Out now lives in the navbar, so we have removed its duplicate form from thi
 
 Replace `views/dashboard.ejs` with:
 
-```ejs
+```html
 <%- include('./partials/head') %>
 <body>
   <%- include('./partials/navbar') %>
