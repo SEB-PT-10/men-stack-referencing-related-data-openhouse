@@ -27,6 +27,7 @@ Build a property-listing app from our completed MEN auth template. We will refer
 | [Delete a Listing](./build-delete-functionality/README.md) | Check ownership on the server before deleting a listing |
 | [Build the Edit Page](./build-the-edit-page/README.md) | Reuse the new form to display an owner-only edit form with existing values |
 | [Update a Listing](./build-update-functionality/README.md) | Save permitted changes and preserve submitted values when validation fails |
+| [Upload Image Files to MongoDB](./upload-listing-images/README.md) | Upload, store, display, and replace one image in MongoDB |
 | [Add Favourites to the Listing Schema](./add-favorites-to-the-listing-schema/README.md) | Store multiple user references in an array |
 | [Favourite a Listing](./add-favorites-functionality-to-the-show-page/README.md) | Add the signed-in user to a reference array without duplicate entries |
 | [Unfavourite a Listing](./add-unfavorite-functionality-to-the-show-page/README.md) | Remove the signed-in user from a reference array |
