@@ -3,6 +3,8 @@
   <span class="subhead">Prepare the Shared Layout</span>
 </h1>
 
+<!-- this whole page needs to be more step by step somehow...git -->
+
 **Learning objective:** By the end of this lesson, students will be able to update the existing auth views with a stylesheet and shared navigation.
 
 We will make small HTML changes before adding listings. Keep the working authentication code in `server.js` and `controllers/auth.js`.
@@ -103,8 +105,6 @@ Add to `views/partials/navbar.ejs`:
 </nav>
 ```
 
-Keep the sign-out form. It sends the DELETE request expected by the completed template.
-
 Append to `public/style.css`:
 
 ```css
@@ -175,7 +175,6 @@ Replace `views/home.ejs` with:
       <p>Create an account to browse and manage property listings.</p>
       <div class="row">
         <a href="/auth/signup" class="btn">Create an Account</a>
-        <a href="/auth/signin">Sign In</a>
       </div>
     <% } %>
   </main>
