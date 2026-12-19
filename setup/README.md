@@ -83,15 +83,11 @@ Find the line that stores the user ID after sign-in in `controllers/auth.js`. Fi
 <details>
 <summary><strong>💡 Check the two objects</strong></summary>
 
-```javascript
-req.session.user = {
+<pre><code class="language-javascript">req.session.user = {
   username: userInDatabase.username,
   _id: userInDatabase._id
-}
-```
+}</code></pre>
 
-```javascript
-res.locals.user = req.session.user ? req.session.user : null
-```
+<pre><code class="language-javascript">res.locals.user = req.session.user ? req.session.user : null</code></pre>
 
 </details>
