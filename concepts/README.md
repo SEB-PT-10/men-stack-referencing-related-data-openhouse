@@ -3,11 +3,9 @@
   <span class="subhead">Concepts</span>
 </h1>
 
-[Open House](../README.md)
-
 **Learning objective:** By the end of this lesson, students will be able to trace a request from the browser to a controller and an EJS view.
 
-Fatima opens a property website in Manama. She wants to look at a flat before creating an account. Later, she wants to save it. Which parts of the app should be public?
+Suppose someone navigates to a property website. They want to look at a flat before creating an account. Later, they want to save it. Which parts of the app should be public?
 
 | Visitor | What they need |
 | --- | --- |
@@ -15,7 +13,6 @@ Fatima opens a property website in Manama. She wants to look at a flat before cr
 | Signed-in member | Post a home, save a favorite and ask a question |
 | The person who posted the listing | Edit or delete that listing |
 
-We will build the first version locally. At first we will practice the routes. Then we will add the rules that decide who can use them.
 
 ## Follow a route you already have
 
@@ -42,22 +39,5 @@ app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
 Start each feature with the **screen**. Write the link or form, identify the request it makes, then connect the controller and route. If a page needs data, start with a heading. Add the EJS loop when the controller can supply the array.
 
-## 🎓 You Do
-
 Open `views/home.ejs`. Find the form that signs a user out. Follow its action to the matching route and controller. Compare the form's `method` with the route.
 
----
-
----
-
-## ❓❓🙋‍♀️ Why does a form with method="POST" reach app.delete()?
-
-➡ `?_method=DELETE` tells the method-override middleware to treat the request as a `DELETE`.
-
----
-
----
-
----
-
-← [Setup](../setup/README.md)   ·   [All lessons](../README.md)   ·   [Home and navigation](../navigation/README.md) →
