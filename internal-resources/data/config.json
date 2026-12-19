@@ -4,7 +4,7 @@
     "name": "modular-curriculum-all-courses"
   },
   "repo": {
-    "friendlyName": "MEN Stack Referencing Related Data - Openhouse",
+    "friendlyName": "MEN Stack Referencing Related Data - Open House",
     "name": "men-stack-referencing-related-data-openhouse",
     "type": "Lesson",
     "about": "",
@@ -30,8 +30,8 @@
           "estimatedDeliveryTimeInMinutes": 0
         },
         {
-          "friendlyName": "Setting the Stage",
-          "dirName": "setting-the-stage",
+          "friendlyName": "Concepts",
+          "dirName": "concepts",
           "type": "Content",
           "skill": "",
           "learningObjective": "",
@@ -40,8 +40,8 @@
           "estimatedDeliveryTimeInMinutes": 0
         },
         {
-          "friendlyName": "Build the Listing Model",
-          "dirName": "build-the-listing-model",
+          "friendlyName": "Home and Navigation",
+          "dirName": "navigation",
           "type": "Content",
           "skill": "",
           "learningObjective": "",
@@ -50,8 +50,8 @@
           "estimatedDeliveryTimeInMinutes": 0
         },
         {
-          "friendlyName": "Build and Use the Listings Controller",
-          "dirName": "build-and-use-the-listings-controller",
+          "friendlyName": "Forms and Feedback",
+          "dirName": "forms-and-feedback",
           "type": "Content",
           "skill": "",
           "learningObjective": "",
@@ -60,8 +60,8 @@
           "estimatedDeliveryTimeInMinutes": 0
         },
         {
-          "friendlyName": "Add Route Middleware",
-          "dirName": "add-route-middleware",
+          "friendlyName": "🎓 You Do - Listings",
+          "dirName": "listings",
           "type": "Content",
           "skill": "",
           "learningObjective": "",
@@ -70,8 +70,8 @@
           "estimatedDeliveryTimeInMinutes": 0
         },
         {
-          "friendlyName": "Build the Navigation Bar Partial",
-          "dirName": "build-the-navigation-bar-partial",
+          "friendlyName": "🎓 You Do 1 - Model and Files",
+          "dirName": "listing-model",
           "type": "Content",
           "skill": "",
           "learningObjective": "",
@@ -80,8 +80,8 @@
           "estimatedDeliveryTimeInMinutes": 0
         },
         {
-          "friendlyName": "Build the New Page",
-          "dirName": "build-the-new-page",
+          "friendlyName": "🎓 You Do 2 - Index",
+          "dirName": "listing-index",
           "type": "Content",
           "skill": "",
           "learningObjective": "",
@@ -90,8 +90,8 @@
           "estimatedDeliveryTimeInMinutes": 0
         },
         {
-          "friendlyName": "Build Create Functionality",
-          "dirName": "build-create-functionality",
+          "friendlyName": "🎓 You Do 3 - New and Create",
+          "dirName": "listing-create",
           "type": "Content",
           "skill": "",
           "learningObjective": "",
@@ -100,8 +100,8 @@
           "estimatedDeliveryTimeInMinutes": 0
         },
         {
-          "friendlyName": "Build the Listings Landing Page",
-          "dirName": "build-the-listings-landing-page",
+          "friendlyName": "🎓 You Do 4 - Show",
+          "dirName": "listing-show",
           "type": "Content",
           "skill": "",
           "learningObjective": "",
@@ -110,8 +110,8 @@
           "estimatedDeliveryTimeInMinutes": 0
         },
         {
-          "friendlyName": "Add Index Functionality to the Listings Landing Page",
-          "dirName": "add-index-functionality-to-the-listings-landing-page",
+          "friendlyName": "🎓 You Do 5 - Edit and Update",
+          "dirName": "listing-update",
           "type": "Content",
           "skill": "",
           "learningObjective": "",
@@ -120,8 +120,8 @@
           "estimatedDeliveryTimeInMinutes": 0
         },
         {
-          "friendlyName": "Build the Show Page",
-          "dirName": "build-the-show-page",
+          "friendlyName": "🎓 You Do 6 - Delete",
+          "dirName": "listing-delete",
           "type": "Content",
           "skill": "",
           "learningObjective": "",
@@ -130,8 +130,8 @@
           "estimatedDeliveryTimeInMinutes": 0
         },
         {
-          "friendlyName": "Build Delete Functionality",
-          "dirName": "build-delete-functionality",
+          "friendlyName": "🎓 You Do 7 - Protect the Routes",
+          "dirName": "listing-access",
           "type": "Content",
           "skill": "",
           "learningObjective": "",
@@ -140,8 +140,8 @@
           "estimatedDeliveryTimeInMinutes": 0
         },
         {
-          "friendlyName": "Build the Edit Page",
-          "dirName": "build-the-edit-page",
+          "friendlyName": "Listing Ownership",
+          "dirName": "ownership",
           "type": "Content",
           "skill": "",
           "learningObjective": "",
@@ -150,8 +150,8 @@
           "estimatedDeliveryTimeInMinutes": 0
         },
         {
-          "friendlyName": "Build Update Functionality",
-          "dirName": "build-update-functionality",
+          "friendlyName": "Owner Names and Permissions",
+          "dirName": "owner-access",
           "type": "Content",
           "skill": "",
           "learningObjective": "",
@@ -160,8 +160,8 @@
           "estimatedDeliveryTimeInMinutes": 0
         },
         {
-          "friendlyName": "Add Favorites to the Listing Schema",
-          "dirName": "add-favorites-to-the-listing-schema",
+          "friendlyName": "Favorites",
+          "dirName": "favorites",
           "type": "Content",
           "skill": "",
           "learningObjective": "",
@@ -170,8 +170,8 @@
           "estimatedDeliveryTimeInMinutes": 0
         },
         {
-          "friendlyName": "Add Favorites Functionality to the Show Page",
-          "dirName": "add-favorites-functionality-to-the-show-page",
+          "friendlyName": "My Listings and Favorites",
+          "dirName": "dashboard",
           "type": "Content",
           "skill": "",
           "learningObjective": "",
@@ -180,8 +180,8 @@
           "estimatedDeliveryTimeInMinutes": 0
         },
         {
-          "friendlyName": "Add Unfavorite Functionality to the Show Page",
-          "dirName": "add-unfavorite-functionality-to-the-show-page",
+          "friendlyName": "Embedding and Referencing",
+          "dirName": "embedding",
           "type": "Content",
           "skill": "",
           "learningObjective": "",
@@ -190,19 +190,9 @@
           "estimatedDeliveryTimeInMinutes": 0
         },
         {
-          "friendlyName": "Wrap Up",
-          "dirName": "wrap-up",
+          "friendlyName": "Questions Inside a Listing",
+          "dirName": "questions",
           "type": "Content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Embed Questions in Listings",
-          "dirName": "embed-questions-in-listings",
-          "type": "Level Up content",
           "skill": "",
           "learningObjective": "",
           "videoUrl": "",
@@ -212,276 +202,7 @@
         {
           "friendlyName": "Formatting Currency",
           "dirName": "formatting-currency",
-          "type": "Level Up content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Viewing a Users Favorite Listings",
-          "dirName": "viewing-a-users-favorite-listings",
-          "type": "Level Up content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Style the Application",
-          "dirName": "style-the-application",
           "type": "Content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        }
-      ],
-      "isHeaderShown": true,
-      "isHeaderModuleNavShown": true,
-      "isHeaderHomeNavShown": true,
-      "isHeaderMicrolessonNavShown": true,
-      "isHeaderMicrolessonVideoLinkShown": true,
-      "isHeaderNavSettingsShown": true,
-      "isFooterCopyrightShown": true,
-      "isFooterLessonNavShown": true,
-      "isStickyNavSettingShown": true,
-      "isStickyNavAllowed": true,
-      "isFixedNavAllowed": true,
-      "isStickyNavDefault": true,
-      "isStickyNavForcedDefault": false,
-      "isFixedNavForcedDefault": false,
-      "isDarkModeSettingShown": true,
-      "isDarkModeAllowed": true,
-      "isLightModeAllowed": true,
-      "isLightModeDefault": true,
-      "isLightModeForcedDefault": false,
-      "isDarkModeForcedDefault": false,
-      "isActivityTimeShown": true
-    },
-    {
-      "name": "fallback",
-      "courseAcronym": "",
-      "courseFullName": "",
-      "logoUrl": "",
-      "microlessons": [
-        {
-          "friendlyName": "Setup",
-          "dirName": "setup",
-          "type": "Content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Setting the Stage",
-          "dirName": "setting-the-stage",
-          "type": "Content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Build the Listing Model",
-          "dirName": "build-the-listing-model",
-          "type": "Content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Build and Use the Listings Controller",
-          "dirName": "build-and-use-the-listings-controller",
-          "type": "Content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Add Route Middleware",
-          "dirName": "add-route-middleware",
-          "type": "Content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Build the Navigation Bar Partial",
-          "dirName": "build-the-navigation-bar-partial",
-          "type": "Content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Build the New Page",
-          "dirName": "build-the-new-page",
-          "type": "Content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Build Create Functionality",
-          "dirName": "build-create-functionality",
-          "type": "Content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Build the Listings Landing Page",
-          "dirName": "build-the-listings-landing-page",
-          "type": "Content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Add Index Functionality to the Listings Landing Page",
-          "dirName": "add-index-functionality-to-the-listings-landing-page",
-          "type": "Content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Build the Show Page",
-          "dirName": "build-the-show-page",
-          "type": "Content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Build Delete Functionality",
-          "dirName": "build-delete-functionality",
-          "type": "Content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Build the Edit Page",
-          "dirName": "build-the-edit-page",
-          "type": "Content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Build Update Functionality",
-          "dirName": "build-update-functionality",
-          "type": "Content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Add Favorites to the Listing Schema",
-          "dirName": "add-favorites-to-the-listing-schema",
-          "type": "Content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Add Favorites Functionality to the Show Page",
-          "dirName": "add-favorites-functionality-to-the-show-page",
-          "type": "Content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Add Unfavorite Functionality to the Show Page",
-          "dirName": "add-unfavorite-functionality-to-the-show-page",
-          "type": "Content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Wrap Up",
-          "dirName": "wrap-up",
-          "type": "Content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-         {
-          "friendlyName": "Embed Questions in Listings",
-          "dirName": "embed-questions-in-listings",
-          "type": "Level Up content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Formatting Currency",
-          "dirName": "formatting-currency",
-          "type": "Level Up content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Viewing a Users Favorite Listings",
-          "dirName": "viewing-a-users-favorite-listings",
-          "type": "Level Up content",
-          "skill": "",
-          "learningObjective": "",
-          "videoUrl": "",
-          "videoLengthInMinutes": 0,
-          "estimatedDeliveryTimeInMinutes": 0
-        },
-        {
-          "friendlyName": "Style the Application",
-          "dirName": "style-the-application",
-          "type": "Level Up content",
           "skill": "",
           "learningObjective": "",
           "videoUrl": "",
