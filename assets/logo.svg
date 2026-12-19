@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Open House</title>
+  <rect width="64" height="64" rx="11" fill="#104943"/>
+  <circle cx="47" cy="16" r="5.5" fill="#ffb574"/>
+  <path d="M10 35 32 17 54 35V36H49V53H38V43a6 6 0 0 0-12 0v10H15V36H10Z" fill="#fffaf1"/>
+</svg>

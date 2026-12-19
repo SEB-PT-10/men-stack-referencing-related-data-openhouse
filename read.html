@@ -1,0 +1,2967 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open House · Unit 2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/logo.svg">
+<style>
+* { box-sizing:border-box }
+body { margin:0; color:#213933; font:17px/1.65 system-ui,sans-serif }
+a { color:#106055; text-underline-offset:3px }
+a:hover { color:#9e4617 }
+nav { width:285px; background:#f5f6f1; height:100vh; position:fixed; overflow-y:auto; padding:20px 15px 36px; border-right:1px solid #dce4db }
+nav h2,.eyebrow { font-size:12px; font-weight:750; text-transform:uppercase; letter-spacing:1.4px; color:#516965; padding:0 10px; margin:22px 0 7px }
+nav a { display:flex; align-items:center; gap:11px; font-size:14px; line-height:1.28; text-decoration:none; font-weight:580; color:#2b4a43; border-radius:8px; padding:9px 10px }
+nav a span { font-size:12px; font-weight:500; color:#516965 }
+nav a:hover { background:#e7ede7 }
+nav a[aria-current=page]:not(.logo) { color:#fff; background:#104943 }
+nav a[aria-current=page] span { color:#ffcf93 }
+nav .logo { font-size:21px; font-weight:780; color:#104943 }
+main { margin-left:285px; padding:52px 6% 88px }
+article { max-width:880px; margin:auto; overflow-wrap:anywhere }
+article img { display:block; width:100%; margin:24px auto; border:1px solid #dfe6df; border-radius:14px }
+.eyebrow { margin:0 0 10px; padding:0 }
+h1,h2,h3 { color:#103e38; line-height:1.2 }
+h1 { margin:0 0 22px; font-size:2.45rem; letter-spacing:-1px }
+main h2 { margin:38px 0 12px; font-size:1.5rem }
+main h3 { margin:30px 0 12px; font-size:1.15rem }
+li { margin-bottom:6px }
+p { margin:14px 0 }
+code { font:0.9em/1.6 Consolas,Menlo,monospace; background:#e8f2ef; color:#104943; border-radius:4px; padding:2px 5px }
+pre { background:#122f2c; border-radius:12px; overflow:auto; padding:18px 20px }
+pre code { background:none; padding:0; color:#f8faf8; font-size:14px }
+blockquote { background:#fff3df; border-left:4px solid #f6a355; margin:22px 0; padding:3px 18px; border-radius:0 10px 10px 0 }
+.table { overflow-x:auto; max-width:100%; border:1px solid #dae3da; border-radius:12px; margin:20px 0 }
+table { width:100%; text-align:left; border-collapse:collapse; font-size:15px; line-height:1.5; overflow-wrap:normal }
+th,td { padding:12px 15px; border-bottom:1px solid #dae3da; vertical-align:top; min-width:100px }
+tr:last-child td { border:0 }
+th { background:#eef3ee }
+td code { overflow-wrap:break-word }
+details { border:1px solid #bbcdc5; border-radius:12px; margin:20px 0; padding:0 18px; background:#fafcf9 }
+summary { padding:12px 0; color:#104943; cursor:pointer }
+summary:hover { color:#8b4519 }
+hr { border:0; border-top:1px solid #c5d2cc; margin:34px 0 }
+hr+hr { display:none }
+#menu { display:none }
+@media(max-width:840px) {
+  #menu { display:block; position:sticky; top:0; background:#104943; color:white; text-align:left; padding:14px 20px; width:100%; border:0; font:600 16px system-ui }
+  nav { display:none; width:100%; top:50px; height:calc(100vh - 50px) }
+  nav.open { display:block }
+  main { margin-left:0; padding:32px 5% 70px }
+  h1 { font-size:1.9rem }
+  body { font-size:16px }
+}
+@media print { nav,#menu { display:none } main { margin:0; padding:0 } pre { white-space:pre-wrap } }
+</style>
+</head>
+<body>
+<button id="menu" aria-controls="contents" aria-expanded="false">☰ &nbsp; Open House · Contents</button>
+<nav id="contents" aria-label="Contents"><a class="logo" href="#home"><img src="assets/logo.svg" alt="" width="38" height="38">Open House</a><h2>Get started</h2><a href="#setup"><span>01</span>Setup</a><a href="#concepts"><span>02</span>Concepts</a><a href="#navigation"><span>03</span>Home and navigation</a><a href="#forms-and-feedback"><span>04</span>Forms and feedback</a><h2>Listings practice</h2><a href="#listings"><span>05</span>Listings</a><a href="#listing-model"><span>06</span>Model and files</a><a href="#listing-index"><span>07</span>Index</a><a href="#listing-create"><span>08</span>New and Create</a><a href="#listing-show"><span>09</span>Show</a><a href="#listing-update"><span>10</span>Edit and Update</a><a href="#listing-delete"><span>11</span>Delete</a><a href="#listing-access"><span>12</span>Protect the routes</a><h2>Build together</h2><a href="#ownership"><span>13</span>Listing ownership</a><a href="#owner-access"><span>14</span>Owner names and permissions</a><a href="#favorites"><span>15</span>Favorites</a><a href="#dashboard"><span>16</span>My listings and favorites</a><a href="#embedding"><span>17</span>Embedding and referencing</a><a href="#questions"><span>18</span>Questions inside a listing</a><a href="#formatting-currency"><span>19</span>Formatting currency</a><h2>Resources</h2><a href="#sample-properties"><span>↗</span>Sample properties</a><a href="#references"><span>↗</span>References</a></nav>
+<main><article id="home"><div class="eyebrow">Unit 2 &nbsp; / &nbsp; MEN Stack</div><h1>Open House</h1><h2>About</h2>
+<p>Build a property app for Bahrain with <strong>MongoDB, Express, Node and EJS</strong>. Start with the auth template. Give its pages a shared design. Then build the listings yourself and join the code-along to connect listings, owners, favorites and questions.</p>
+<p><img src="assets/final-cards.png" alt="Open House with three sample property cards, prices in BHD and owner names"></p>
+<p><strong>Start with <a href="#setup">Setup</a>.</strong>  Keep the lesson folder and your working app separate.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>How to work</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1–4</td>
+<td>Follow along as we style the starter and check its forms.</td>
+</tr>
+<tr>
+<td>5–12</td>
+<td>Complete one <a href="#listings">Listings You Do</a> in seven parts. Try each step, test it and open a solution if you need it.</td>
+</tr>
+<tr>
+<td>13–19</td>
+<td>Follow along as we add relationships. Practice at each checkpoint and finish with BHD prices.</td>
+</tr>
+</tbody></table></div>
+<h2>Content</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Lesson</th>
+<th>Skills</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#setup">1. Setup</a></td>
+<td>Run the current auth template</td>
+</tr>
+<tr>
+<td><a href="#concepts">2. Concepts</a></td>
+<td>Follow a request through the template</td>
+</tr>
+<tr>
+<td><a href="#navigation">3. Home and navigation</a></td>
+<td>Add the logo, favicon, font and color palette</td>
+</tr>
+<tr>
+<td><a href="#forms-and-feedback">4. Forms and feedback</a></td>
+<td>Style controls, show an alert and animate a spinner</td>
+</tr>
+<tr>
+<td><a href="#listings">5. 🎓 You Do · Listings</a></td>
+<td>Plan the seven requests</td>
+</tr>
+<tr>
+<td><a href="#listing-model">6. 🎓 You Do 1 · Model and files</a></td>
+<td>Define strings and numbers</td>
+</tr>
+<tr>
+<td><a href="#listing-index">7. 🎓 You Do 2 · Index</a></td>
+<td>Read all listings and style cards</td>
+</tr>
+<tr>
+<td><a href="#listing-create">8. 🎓 You Do 3 · New and Create</a></td>
+<td>Save form data and display the result</td>
+</tr>
+<tr>
+<td><a href="#listing-show">9. 🎓 You Do 4 · Show</a></td>
+<td>Use an ID to open one property</td>
+</tr>
+<tr>
+<td><a href="#listing-update">10. 🎓 You Do 5 · Edit and Update</a></td>
+<td>Prefill the form and save changes</td>
+</tr>
+<tr>
+<td><a href="#listing-delete">11. 🎓 You Do 6 · Delete</a></td>
+<td>Remove a listing and redirect</td>
+</tr>
+<tr>
+<td><a href="#listing-access">12. 🎓 You Do 7 · Protect the routes</a></td>
+<td>Require a session for changes</td>
+</tr>
+<tr>
+<td><a href="#ownership">13. Listing ownership</a></td>
+<td>Draw a one-to-many ERD and store one user ID</td>
+</tr>
+<tr>
+<td><a href="#owner-access">14. Owner names and permissions</a></td>
+<td>Use populate and protect edits on the server</td>
+</tr>
+<tr>
+<td><a href="#favorites">15. Favorites</a></td>
+<td>Model many-to-many and add or remove a favorite</td>
+</tr>
+<tr>
+<td><a href="#dashboard">16. My listings and favorites</a></td>
+<td>Query an ID and an array on Dashboard</td>
+</tr>
+<tr>
+<td><a href="#embedding">17. Embedding and referencing</a></td>
+<td>Choose where related data should live</td>
+</tr>
+<tr>
+<td><a href="#questions">18. Questions inside a listing</a></td>
+<td>Embed questions and populate the author</td>
+</tr>
+<tr>
+<td><a href="#formatting-currency">19. Formatting currency</a></td>
+<td>Format BHD for display</td>
+</tr>
+<tr>
+<td><strong>Total content</strong></td>
+<td></td>
+</tr>
+</tbody></table></div>
+<h2>References</h2>
+<p>📖 <a href="#references">Reference Materials</a> · <a href="#sample-properties">Optional sample properties and Pexels links</a> · <a href="assets/logo.svg">SVG logo</a></p>
+</article>
+<article id="setup" hidden><div class="eyebrow">Open House &nbsp; / &nbsp; 01 of 19</div><h1>Setup</h1><p><a href="#home">Open House</a></p>
+<p><strong>Learning objective:</strong> By the end of this lesson, students will be able to start the app, connect to MongoDB and test a session.</p>
+<h2>1. Get the starter</h2>
+<p>Use <strong>Git Bash</strong> on Windows or <strong>Terminal</strong> on macOS. Choose <strong>one</strong> way to clone the auth template.</p>
+<h3>From the lesson ZIP</h3>
+<p>Extract the ZIP. Open the folder that contains <code>read.html</code> in your terminal. The <code>.bundle</code> file holds a copy of the class Git repo. You can clone it without signing in to GitHub.</p>
+<pre><code class="language-bash">git clone ./starter/men-auth-template.bundle ../open-house
+cd ../open-house
+code .
+</code></pre>
+<p>This creates <code>open-house</code> next to the lesson folder. Make all your app changes inside <code>open-house</code>.</p>
+<h3>From your class GitHub repo</h3>
+<p>If your instructor shared a template URL, you can use that instead. Start in your usual code folder. Replace <code>YOUR_TEMPLATE_URL</code> with the HTTPS link from <strong>Code</strong> on GitHub.</p>
+<pre><code class="language-bash">git clone YOUR_TEMPLATE_URL open-house
+cd open-house
+code .
+</code></pre>
+<h3>Check your copy</h3>
+<p>Before you edit files, check these three details.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>What to find</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>views/partials/head.ejs</code></td>
+<td>The opening HTML and the whole <code>&lt;head&gt;</code></td>
+</tr>
+<tr>
+<td><code>server.js</code></td>
+<td><code>app.use(express.static(&#39;public&#39;))</code> and <code>app.use(passUserToView)</code></td>
+</tr>
+<tr>
+<td><code>server.js</code></td>
+<td><code>/auth/signup</code>, <code>/auth/signin</code> and <code>/auth/signout</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>If your copy differs</strong>, use the <a href="starter/men-auth-template/">included starter</a>. Copy the <strong>whole folder</strong> outside the lesson, including <code>.gitignore</code>. Give the copy a new name and open it in VS Code. Open a terminal in that copy and run <code>git init -b main</code>. You only need one working app.</p>
+<h2>2. Connect your app</h2>
+<p>Start MongoDB locally. Use the same Node version as the auth lesson. Node 24 works with the included lockfile. Run these commands beside <code>server.js</code>.</p>
+<pre><code class="language-bash">npm ci
+touch .env
+node -e &quot;console.log(require(&#39;node:crypto&#39;).randomBytes(32).toString(&#39;hex&#39;))&quot;
+</code></pre>
+<p><code>npm ci</code> installs the versions in <code>package-lock.json</code>. The last command prints a random string. Paste it after <code>SESSION_SECRET=</code> in <code>.env</code>.</p>
+<pre><code class="language-text">MONGODB_URI=mongodb://127.0.0.1:27017/open_house_practice
+SESSION_SECRET=
+</code></pre>
+<p>If you use Atlas, keep your own connection string and use <code>open_house_practice</code> as the database name. Check that <code>.gitignore</code> contains both <code>.env</code> and <code>node_modules</code>.</p>
+<h2>3. Test the starting point</h2>
+<pre><code class="language-bash">nodemon server.js
+</code></pre>
+<p>If your terminal cannot find <code>nodemon</code>, use <code>npx nodemon server.js</code>. Keep the server running. Use a second terminal for file commands.</p>
+<ol>
+<li>Wait for both the port message and <code>Connected to MongoDB open_house_practice</code>.</li>
+<li>Open <a href="http://localhost:3000">localhost:3000</a>. Sign up with a practice account.</li>
+<li>Open Dashboard. Refresh. Your username should stay on the page.</li>
+<li>Return home and sign out. Visit <a href="http://localhost:3000/dashboard">Dashboard</a> directly. You should see Sign In.</li>
+</ol>
+<blockquote>
+<p>💡 If you see a connection error, check that the MongoDB service is running. Compass lets you inspect the data. Opening Compass alone does not start the database server.</p>
+</blockquote>
+<h2>🎓 You Do</h2>
+<p>Find the line that stores the user ID after sign-in in <code>controllers/auth.js</code>. Find the line that reads the session in <code>middleware/pass-user-to-view.js</code>. We will use both soon.</p>
+<details>
+<summary><strong>💡 Check the two objects</strong></summary>
+
+<pre><code class="language-javascript">req.session.user = {
+  username: userInDatabase.username,
+  _id: userInDatabase._id
+}
+</code></pre>
+<pre><code class="language-javascript">res.locals.user = req.session.user ? req.session.user : null
+</code></pre>
+</details>
+
+<h2>Keep your work</h2>
+<p>If you cloned either starter, run <code>git remote rename origin template</code> once. Your app already has a first commit. If you copied the folder by hand, skip the remote command and make your first commit after you change the views.</p>
+<p>Check <code>git status</code>. Confirm that <code>.env</code> and <code>node_modules</code> are absent. Save checkpoints as you work. For example, after finishing the navbar and auth forms you can run these commands.</p>
+<pre><code class="language-bash">git add .
+git commit -m &quot;Style the Open House auth pages&quot;
+</code></pre>
+<p>After your first commit, you can create an empty repo on GitHub. Replace <code>YOUR_REPO_URL</code> with your own HTTPS link.</p>
+<pre><code class="language-bash">git branch -M main
+git remote add origin YOUR_REPO_URL
+git push -u origin main
+</code></pre>
+<hr>
+<p>← <a href="#home">Module home</a>   ·   <a href="#home">All lessons</a>   ·   <a href="#concepts">Concepts</a> →</p>
+</article>
+<article id="concepts" hidden><div class="eyebrow">Open House &nbsp; / &nbsp; 02 of 19</div><h1>Concepts</h1><p><a href="#home">Open House</a></p>
+<p><strong>Learning objective:</strong> By the end of this lesson, students will be able to trace a request from the browser to a controller and an EJS view.</p>
+<p>Fatima opens a property website in Manama. She wants to look at a flat before creating an account. Later, she wants to save it. Which parts of the app should be public?</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Visitor</th>
+<th>What they need</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Guest</td>
+<td>Browse all listings and open one listing</td>
+</tr>
+<tr>
+<td>Signed-in member</td>
+<td>Post a home, save a favorite and ask a question</td>
+</tr>
+<tr>
+<td>The person who posted the listing</td>
+<td>Edit or delete that listing</td>
+</tr>
+</tbody></table></div>
+<p>We will build the first version locally. At first we will practice the routes. Then we will add the rules that decide who can use them.</p>
+<h2>Follow a route you already have</h2>
+<p>Open <code>server.js</code> and find this line.</p>
+<pre><code class="language-javascript">app.get(&#39;/dashboard&#39;, isSignedIn, authCtrl.showDashboard)
+</code></pre>
+<ol>
+<li>A link sends a <code>GET</code> request to <code>/dashboard</code>.</li>
+<li><code>isSignedIn</code> checks the session. It can redirect the visitor to Sign In.</li>
+<li><code>next()</code> lets the request reach <code>showDashboard</code> in <code>controllers/auth.js</code>.</li>
+<li><code>res.render(&#39;dashboard.ejs&#39;)</code> uses a file in <code>views</code> to build HTML.</li>
+</ol>
+<p><code>passUserToView</code> runs before the routes. It makes <code>user</code> available in every EJS file. A guest has <code>user</code> set to <code>null</code>. The <code>if</code> below keeps us from trying to read a username from <code>null</code>.</p>
+<pre><code class="language-html">&lt;% if (user) { %&gt;
+  &lt;p&gt;Signed in as &lt;%= user.username %&gt;&lt;/p&gt;
+&lt;% } %&gt;
+</code></pre>
+<h2>Our build order</h2>
+<p>Start each feature with the <strong>screen</strong>. Write the link or form, identify the request it makes, then connect the controller and route. If a page needs data, start with a heading. Add the EJS loop when the controller can supply the array.</p>
+<h2>🎓 You Do</h2>
+<p>Open <code>views/home.ejs</code>. Find the form that signs a user out. Follow its action to the matching route and controller. Compare the form&#39;s <code>method</code> with the route.</p>
+<hr>
+<hr>
+<h2>❓❓🙋‍♀️ Why does a form with method=&quot;POST&quot; reach app.delete()?</h2>
+<p>➡ <code>?_method=DELETE</code> tells the method-override middleware to treat the request as a <code>DELETE</code>.</p>
+<hr>
+<hr>
+<hr>
+<p>← <a href="#setup">Setup</a>   ·   <a href="#home">All lessons</a>   ·   <a href="#navigation">Home and navigation</a> →</p>
+</article>
+<article id="navigation" hidden><div class="eyebrow">Open House &nbsp; / &nbsp; 03 of 19</div><h1>Home and navigation</h1><p><a href="#home">Open House</a></p>
+<p><strong>Learning objective:</strong> By the end of this lesson, students will be able to share a navbar across pages and style the starter with CSS variables.</p>
+<p>Start with the pages that already work. Our goal is to sign out from any page.</p>
+<p><img src="assets/welcome.png" alt="Signed-in home with the shared navbar and a two-color welcome banner"></p>
+<h2>1. Give the browser three files</h2>
+<pre><code class="language-bash">mkdir -p public
+touch public/style.css public/logo.svg views/partials/nav.ejs
+</code></pre>
+<p>Copy the <a href="assets/logo.svg">provided SVG</a> into <code>public/logo.svg</code>, or paste this entire block into the new file. SVG is text that describes shapes. You can use it like any other image.</p>
+<pre><code class="language-svg">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 64 64&quot;&gt;
+  &lt;title&gt;Open House&lt;/title&gt;
+  &lt;rect width=&quot;64&quot; height=&quot;64&quot; rx=&quot;11&quot; fill=&quot;#104943&quot;/&gt;
+  &lt;circle cx=&quot;47&quot; cy=&quot;16&quot; r=&quot;5.5&quot; fill=&quot;#ffb574&quot;/&gt;
+  &lt;path d=&quot;M10 35 32 17 54 35V36H49V53H38V43a6 6 0 0 0-12 0v10H15V36H10Z&quot; fill=&quot;#fffaf1&quot;/&gt;
+&lt;/svg&gt;
+</code></pre>
+<p>Replace <code>views/partials/head.ejs</code>. Keep the opening HTML here. Each page will add its own <code>&lt;body&gt;</code>.</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Open House&lt;/title&gt;
+  &lt;link rel=&quot;icon&quot; type=&quot;image/svg+xml&quot; href=&quot;/logo.svg&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&amp;amp;display=swap&quot;&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;/style.css&quot;&gt;
+&lt;/head&gt;
+</code></pre>
+<p>The tab icon and the logo use one file. The Google Fonts link loads <strong>DM Sans</strong>. The local stylesheet applies it. If the font cannot load, the browser uses <code>sans-serif</code>.</p>
+<blockquote>
+<p>💡 The starter already serves <code>public</code>. Open <a href="http://localhost:3000/logo.svg">the logo</a>. The URL starts with <code>/logo.svg</code> because Express looks inside <code>public</code> for us.</p>
+</blockquote>
+<h2>2. Move the links into one partial</h2>
+<p>Put this in <code>views/partials/nav.ejs</code>. Keep the sign-out form. Signing out changes the session, so it needs the same request as before.</p>
+<pre><code class="language-html">&lt;nav&gt;
+  &lt;a class=&quot;brand&quot; href=&quot;/&quot;&gt;
+    &lt;img src=&quot;/logo.svg&quot; width=&quot;40&quot; height=&quot;40&quot; alt=&quot;&quot;&gt;
+    Open House
+  &lt;/a&gt;
+  &lt;% if (user) { %&gt;
+    &lt;a href=&quot;/dashboard&quot;&gt;Dashboard&lt;/a&gt;
+    &lt;form action=&quot;/auth/signout?_method=DELETE&quot; method=&quot;POST&quot;&gt;
+      &lt;button type=&quot;submit&quot;&gt;Sign Out&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;% } else { %&gt;
+    &lt;a href=&quot;/auth/signin&quot;&gt;Sign In&lt;/a&gt;
+    &lt;a href=&quot;/auth/signup&quot;&gt;Sign Up&lt;/a&gt;
+  &lt;% } %&gt;
+&lt;/nav&gt;
+</code></pre>
+<p>The brand link already says Open House. The empty <code>alt</code> keeps a screen reader from reading the name twice.</p>
+<p>Replace <code>views/home.ejs</code>. Moving the old links out of Home avoids two sets of controls.</p>
+<pre><code class="language-html">&lt;%- include(&#39;./partials/head&#39;) %&gt;
+&lt;body&gt;
+  &lt;%- include(&#39;./partials/nav&#39;) %&gt;
+  &lt;main&gt;
+    &lt;header&gt;
+      &lt;% if (user) { %&gt;
+        &lt;h1&gt;Welcome, &lt;%= user.username %&gt;!&lt;/h1&gt;
+      &lt;% } else { %&gt;
+        &lt;h1&gt;Find a home in Bahrain&lt;/h1&gt;
+      &lt;% } %&gt;
+      &lt;p&gt;Explore apartments, townhouses and villas across the islands.&lt;/p&gt;
+    &lt;/header&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Replace <code>views/dashboard.ejs</code>.</p>
+<pre><code class="language-html">&lt;%- include(&#39;./partials/head&#39;) %&gt;
+&lt;body&gt;
+  &lt;%- include(&#39;./partials/nav&#39;) %&gt;
+  &lt;main&gt;
+    &lt;h1&gt;&lt;%= user.username %&gt;’s dashboard&lt;/h1&gt;
+    &lt;p&gt;Only signed-in users can see this page.&lt;/p&gt;
+    &lt;a href=&quot;/&quot;&gt;Return home&lt;/a&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>In <strong>both</strong> files in <code>views/auth</code>, insert this line just after <code>&lt;body&gt;</code>. We&#39;ll replace those forms next.</p>
+<pre><code class="language-html">&lt;%- include(&#39;../partials/nav&#39;) %&gt;
+</code></pre>
+<p><strong>Check</strong> the two include paths. Home and Dashboard use <code>./partials</code>. The forms sit inside <code>views/auth</code>, so <code>../</code> takes us up one folder. Sign out and back in before styling.</p>
+<h2>3. Choose a palette</h2>
+<p>Start <code>public/style.css</code> with these variables. <strong>Choose your own colors</strong> and keep the names. Use light text on a dark button and dark text on a light badge.</p>
+<pre><code class="language-css">html {
+  --color-primary: #104943;
+  --color-secondary: #22675d;
+  --color-accent: #ffb574;
+  --color-background: #f7f6f1;
+  --color-surface: #ffffff;
+  --color-text: #18332f;
+  --color-muted: #536763;
+  --color-border: #c2d0cb;
+  --color-danger: #982f39;
+  --color-alert: #ffedeb;
+  --gradient: linear-gradient(120deg, var(--color-primary), var(--color-secondary));
+
+  --space-xs: 0.375rem;
+  --space-sm: 0.75rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --radius: 1rem;
+}
+</code></pre>
+<p>Think of a variable as a name for a repeated choice. <code>--gradient</code> combines two named colors. Changing either one updates the banner. <code>background</code> accepts a solid color or a gradient.</p>
+<p>Use the four spacing sizes for repeated gaps. For example, a label belongs close to its input. Two separate sections need more space.</p>
+<h2>4. Align the page</h2>
+<p>Append this to the same stylesheet.</p>
+<pre><code class="language-css">* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: &quot;DM Sans&quot;, sans-serif;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+main, nav {
+  width: 90%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+main {
+  padding: var(--space-lg) 0;
+}
+
+h1, h2, p {
+  margin: 0 0 var(--space-sm);
+}
+
+h1, h2 {
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+a {
+  color: var(--color-primary);
+  font-weight: bold;
+}
+
+a:hover {
+  color: var(--color-secondary);
+}
+</code></pre>
+<ul>
+<li><code>border-box</code> counts padding and borders inside the width you set.</li>
+<li><code>width: 90%</code> leaves room at both sides. <code>max-width</code> stops content stretching across a large screen.</li>
+<li><code>margin: 0 auto</code> shares the remaining space between the left and right sides.</li>
+<li>Headings use a tighter line height. Long text can wrap instead of pushing the page sideways.</li>
+</ul>
+<h2>5. Use two small Flexbox rows</h2>
+<pre><code class="language-css">nav, .brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+nav {
+  flex-wrap: wrap;
+  padding: var(--space-md) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.brand {
+  margin-right: auto;
+  text-decoration: none;
+  font-size: 1.25rem;
+}
+
+header {
+  padding: var(--space-lg);
+  background: var(--gradient);
+  color: var(--color-surface);
+  border-radius: var(--radius);
+  border-bottom: 5px solid var(--color-accent);
+}
+
+@media (max-width: 600px) {
+  .brand {
+    width: 100%;
+  }
+}
+</code></pre>
+<p><code>nav</code> lines up the links. <code>.brand</code> lines up the icon and name. Its automatic right margin uses the free space between the brand and the other links. On small screens the brand takes its own row.</p>
+<h2>🎓 You Do</h2>
+<ol>
+<li>Change both gradient colors. Keep the heading readable at each end.</li>
+<li>Temporarily remove <code>margin-right: auto</code>. Compare the links, then put it back.</li>
+<li>Resize the browser to a phone width. Confirm that you can still reach every link.</li>
+<li>Sign out from Dashboard. The navbar should switch to <strong>Sign In</strong> and <strong>Sign Up</strong>.</li>
+</ol>
+<hr>
+<p>← <a href="#concepts">Concepts</a>   ·   <a href="#home">All lessons</a>   ·   <a href="#forms-and-feedback">Forms and feedback</a> →</p>
+</article>
+<article id="forms-and-feedback" hidden><div class="eyebrow">Open House &nbsp; / &nbsp; 04 of 19</div><h1>Forms and feedback</h1><p><a href="#home">Open House</a></p>
+<p><strong>Learning objective:</strong> By the end of this lesson, students will be able to reuse form styles and give feedback when a request starts or fails.</p>
+<p>Try clicking the word <strong>Username</strong> on the original form. We can make that click put the cursor in the right input. We&#39;ll also give each form the same spacing.</p>
+<p><img src="assets/sign-in.png" alt="Sign In form with labels, a full-width button and the shared navbar"></p>
+<h2>1. Replace the sign-in form</h2>
+<p>Replace <code>views/auth/sign-in.ejs</code>.</p>
+<pre><code class="language-html">&lt;%- include(&#39;../partials/head&#39;) %&gt;
+&lt;body&gt;
+  &lt;%- include(&#39;../partials/nav&#39;) %&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Sign In&lt;/h1&gt;
+    &lt;form class=&quot;panel&quot; action=&quot;/auth/signin&quot; method=&quot;POST&quot;&gt;
+      &lt;label for=&quot;username&quot;&gt;Username&lt;/label&gt;
+      &lt;input id=&quot;username&quot; name=&quot;username&quot; type=&quot;text&quot; required&gt;
+
+      &lt;label for=&quot;password&quot;&gt;Password&lt;/label&gt;
+      &lt;input id=&quot;password&quot; name=&quot;password&quot; type=&quot;password&quot; required&gt;
+
+      &lt;button type=&quot;submit&quot;&gt;Sign In&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Each label&#39;s <code>for</code> matches an input&#39;s <code>id</code>. The input&#39;s <code>name</code> decides which key arrives in <code>req.body</code>. Leave the names and the form action as the auth controller expects them.</p>
+<h2>2. Style the controls</h2>
+<p>Append these rules to <code>public/style.css</code>. Use <code>.panel</code> for a form with fields. A short form like Sign Out can keep its button without receiving a whole panel.</p>
+<pre><code class="language-css">.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  max-width: 32rem;
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+label {
+  font-weight: bold;
+}
+
+input, button {
+  font: inherit;
+  padding: var(--space-sm);
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-muted);
+}
+
+input {
+  width: 100%;
+}
+
+button {
+  background: var(--color-primary);
+  color: var(--color-surface);
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--color-secondary);
+}
+
+a:focus, button:focus, input:focus {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+</code></pre>
+<p>The column puts labels above inputs. <code>gap</code> adds the same space between each pair. <code>font: inherit</code> gives controls the page font. Press <strong>Tab</strong> to see the focus outline.</p>
+<h2>🎓 You Do</h2>
+<p>Apply the same structure to <code>views/auth/sign-up.ejs</code>. Use <code>/auth/signup</code> and three fields. The last input uses <code>id=&quot;confirm-password&quot;</code> and <code>name=&quot;confirmPassword&quot;</code>. Keep the <code>required</code> attribute on all three inputs.</p>
+<details>
+<summary><strong>💡 View the Sign Up solution</strong></summary>
+
+<pre><code class="language-html">&lt;%- include(&#39;../partials/head&#39;) %&gt;
+&lt;body&gt;
+  &lt;%- include(&#39;../partials/nav&#39;) %&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Sign Up&lt;/h1&gt;
+    &lt;form class=&quot;panel&quot; action=&quot;/auth/signup&quot; method=&quot;POST&quot;&gt;
+      &lt;label for=&quot;username&quot;&gt;Username&lt;/label&gt;
+      &lt;input id=&quot;username&quot; name=&quot;username&quot; type=&quot;text&quot; required&gt;
+
+      &lt;label for=&quot;password&quot;&gt;Password&lt;/label&gt;
+      &lt;input id=&quot;password&quot; name=&quot;password&quot; type=&quot;password&quot; required&gt;
+
+      &lt;label for=&quot;confirm-password&quot;&gt;Confirm password&lt;/label&gt;
+      &lt;input id=&quot;confirm-password&quot; name=&quot;confirmPassword&quot; type=&quot;password&quot; required&gt;
+
+      &lt;button type=&quot;submit&quot;&gt;Sign Up&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</details>
+
+<p><strong>Test</strong> both pages. Click a label, use Tab and submit an empty form. Try a password mismatch. Currently, that last action sends you to a plain text page.</p>
+<h2>3. Give the error a page</h2>
+<p>Run <code>touch views/error.ejs</code>. Put this view in the new file.</p>
+<pre><code class="language-html">&lt;%- include(&#39;./partials/head&#39;) %&gt;
+&lt;body&gt;
+  &lt;%- include(&#39;./partials/nav&#39;) %&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Something went wrong&lt;/h1&gt;
+    &lt;p class=&quot;alert&quot; role=&quot;alert&quot;&gt;&lt;%= message %&gt;&lt;/p&gt;
+    &lt;p&gt;Use the back button to try again, or &lt;a href=&quot;/&quot;&gt;return home&lt;/a&gt;.&lt;/p&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>Append the alert rules. The words explain the problem even if someone cannot see the red border.</p>
+<pre><code class="language-css">.alert {
+  padding: var(--space-sm);
+  background: var(--color-alert);
+  color: var(--color-danger);
+  border-left: 4px solid var(--color-danger);
+}
+</code></pre>
+<p>In <code>controllers/auth.js</code>, replace only the four lines containing <code>return res.send(...)</code>. Keep each surrounding <code>if</code>. <code>return</code> stops the function after we send the response.</p>
+<p><strong>Username already taken</strong> goes inside <code>if (userInDatabase)</code> in <code>signUp</code>.</p>
+<pre><code class="language-javascript">return res.status(409).render(&#39;error.ejs&#39;, {
+  message: &#39;Username already taken&#39;
+})
+</code></pre>
+<p><strong>Passwords don&#39;t match</strong> goes inside the password comparison in <code>signUp</code>.</p>
+<pre><code class="language-javascript">return res.status(400).render(&#39;error.ejs&#39;, {
+  message: &#39;Password and Confirm Password must match&#39;
+})
+</code></pre>
+<p><strong>Sign In failed</strong> goes in two places in <code>signIn</code>. Use the same message when the account is missing and when the password is wrong.</p>
+<pre><code class="language-javascript">return res.status(401).render(&#39;error.ejs&#39;, {
+  message: &#39;Login failed. Please try again.&#39;
+})
+</code></pre>
+<p><code>409</code> means the username conflicts with one we have. <code>400</code> means the form needs a correction. <code>401</code> means sign-in failed. Our controller chooses the message. The view handles how it looks.</p>
+<p><strong>Check</strong> the password mismatch again. You should see the alert and a working navbar.</p>
+<h2>4. Show progress while a form submits</h2>
+<p>After <code>&lt;/nav&gt;</code> in <code>views/partials/nav.ejs</code> add the following. Every page already includes this file once.</p>
+<pre><code class="language-html">&lt;p id=&quot;loading&quot; role=&quot;status&quot; hidden&gt;
+  &lt;span class=&quot;spinner&quot;&gt;&lt;/span&gt; Working…
+&lt;/p&gt;
+</code></pre>
+<p>The <code>hidden</code> attribute hides the whole message. The span is a circle with one darker edge. Append this CSS.</p>
+<pre><code class="language-css">#loading {
+  text-align: center;
+  color: var(--color-primary);
+}
+
+.spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid var(--color-border);
+  border-top: 3px solid var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+</code></pre>
+<p>The border makes the ring. <code>50%</code> rounds the corners into a circle. Over one second, <code>rotate(360deg)</code> makes a full turn. <code>infinite</code> repeats it.</p>
+<p>Add this line before <code>&lt;/head&gt;</code> in <code>views/partials/head.ejs</code>.</p>
+<pre><code class="language-html">&lt;script defer src=&quot;/loading.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>Create <code>public/loading.js</code> with <code>touch public/loading.js</code>. This JavaScript runs in the browser. <code>defer</code> lets the browser read the HTML first.</p>
+<pre><code class="language-javascript">const loadingElement = document.querySelector(&#39;#loading&#39;)
+const formElements = document.querySelectorAll(&#39;form&#39;)
+
+formElements.forEach((formElement) =&gt; {
+  formElement.addEventListener(&#39;submit&#39;, () =&gt; {
+    loadingElement.hidden = false
+  })
+})
+
+window.addEventListener(&#39;pageshow&#39;, () =&gt; {
+  loadingElement.hidden = true
+})
+</code></pre>
+<p>We listen for <code>submit</code> on every form, including ones we add later. We let the browser send the request normally. The next page starts with a hidden spinner. <code>pageshow</code> also hides it when the browser restores a page with Back.</p>
+<p><strong>Try it</strong> on Sign In. A local response can be very fast. Temporarily remove <code>hidden</code> in the browser&#39;s Elements panel to inspect the ring. Refresh to reset. Submit with an empty required input and confirm the spinner stays hidden.</p>
+<hr>
+<p>← <a href="#navigation">Home and navigation</a>   ·   <a href="#home">All lessons</a>   ·   <a href="#listings">🎓 You Do · Listings</a> →</p>
+</article>
+<article id="listings" hidden><div class="eyebrow">Open House &nbsp; / &nbsp; 05 of 19</div><h1>🎓 You Do · Listings</h1><p><a href="#home">Open House</a></p>
+<p><strong>Learning objective:</strong> By the end of this lesson, students will be able to connect seven requests to four EJS views and a Listing model.</p>
+<h2>Your brief</h2>
+<p>A property agency needs a list of homes for sale. Build <strong>CRUD</strong> for a listing. That means <strong>Create</strong>, <strong>Read</strong>, <strong>Update</strong> and <strong>Delete</strong>. Use the auth app you just styled.</p>
+<p>Work through the seven parts in order. Try each task before opening its solution. If you get stuck, open just the part you need. You may use <a href="#sample-properties">optional sample properties and photos</a>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Stop when you can…</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#listing-model">1. Model and files</a></td>
+<td>Load the model without errors</td>
+</tr>
+<tr>
+<td><a href="#listing-index">2. Index</a></td>
+<td>Open the empty Listings page</td>
+</tr>
+<tr>
+<td><a href="#listing-create">3. New and Create</a></td>
+<td>Add a home and see its card</td>
+</tr>
+<tr>
+<td><a href="#listing-show">4. Show</a></td>
+<td>Open a different page for each home</td>
+</tr>
+<tr>
+<td><a href="#listing-update">5. Edit and Update</a></td>
+<td>Save a new price and see it on Show</td>
+</tr>
+<tr>
+<td><a href="#listing-delete">6. Delete</a></td>
+<td>Remove just the selected home</td>
+</tr>
+<tr>
+<td><a href="#listing-access">7. Protect the routes</a></td>
+<td>Browse as a guest and block changes</td>
+</tr>
+</tbody></table></div>
+<h2>Route chart</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Screen or action</th>
+<th>Method</th>
+<th>Path</th>
+<th>Controller function</th>
+<th>After the last step</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Index</td>
+<td>GET</td>
+<td><code>/listings</code></td>
+<td><code>index</code></td>
+<td>Everyone</td>
+</tr>
+<tr>
+<td>New</td>
+<td>GET</td>
+<td><code>/listings/new</code></td>
+<td><code>showNewForm</code></td>
+<td>Signed in</td>
+</tr>
+<tr>
+<td>Create</td>
+<td>POST</td>
+<td><code>/listings</code></td>
+<td><code>create</code></td>
+<td>Signed in</td>
+</tr>
+<tr>
+<td>Show</td>
+<td>GET</td>
+<td><code>/listings/:listingId</code></td>
+<td><code>show</code></td>
+<td>Everyone</td>
+</tr>
+<tr>
+<td>Edit</td>
+<td>GET</td>
+<td><code>/listings/:listingId/edit</code></td>
+<td><code>edit</code></td>
+<td>Signed in</td>
+</tr>
+<tr>
+<td>Update</td>
+<td>PUT</td>
+<td><code>/listings/:listingId</code></td>
+<td><code>update</code></td>
+<td>Signed in</td>
+</tr>
+<tr>
+<td>Delete</td>
+<td>DELETE</td>
+<td><code>/listings/:listingId</code></td>
+<td><code>deleteListing</code></td>
+<td>Signed in</td>
+</tr>
+</tbody></table></div>
+<p><strong>Build all seven routes first.</strong> Add <code>isSignedIn</code> in Part 7. Work locally with fictional listings during the exercise. Anyone who can reach the earlier version can change data.</p>
+<h2>Repeat this pattern</h2>
+<ol>
+<li>Make the screen, link or form first. You can start with a heading.</li>
+<li>Read the method and URL from your UI.</li>
+<li>Write the function in <code>controllers/listings.js</code>. Export it.</li>
+<li>Connect it in <code>server.js</code>. Complete the EJS with the data from <code>res.render</code>.</li>
+<li>Test one behavior. Check the method and URL in your terminal.</li>
+</ol>
+<p>Keep one <code>module.exports</code> object at the bottom of the controller. Add each new function <strong>above</strong> it. When a solution shows <code>module.exports</code> again, replace your existing export block with that one. Add routes after the auth routes and before <code>app.listen</code>. Append new CSS to <code>public/style.css</code>. Keep the shared selector names even if you change the colors.</p>
+<blockquote>
+<p>💡 Four views cover seven requests. Create, Update and Delete change data, then redirect to a page you have already built.</p>
+</blockquote>
+<hr>
+<p>← <a href="#forms-and-feedback">Forms and feedback</a>   ·   <a href="#home">All lessons</a>   ·   <a href="#listing-model">🎓 You Do 1 · Model and files</a> →</p>
+</article>
+<article id="listing-model" hidden><div class="eyebrow">Open House &nbsp; / &nbsp; 06 of 19</div><h1>🎓 You Do 1 · Model and files</h1><p><a href="#home">Open House</a> · <a href="#listings">Exercise checklist</a> · <a href="#sample-properties">Optional data</a></p>
+<p><strong>Learning objective:</strong> By the end of this lesson, students will be able to create the Listing model and prepare the views and controller.</p>
+<h2>1. Decide what to save</h2>
+<p>Open <code>models/user.js</code> as a pattern. A street address can contain letters. A price needs to work in a calculation.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Mongoose type</th>
+<th>Rule</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>streetAddress</code></td>
+<td><code>String</code></td>
+<td>Required, trim spaces</td>
+<td>Flat 12, Road 1702</td>
+</tr>
+<tr>
+<td><code>city</code></td>
+<td><code>String</code></td>
+<td>Required, trim spaces</td>
+<td>Manama</td>
+</tr>
+<tr>
+<td><code>price</code></td>
+<td><code>Number</code></td>
+<td>Required, minimum 0</td>
+<td>87500</td>
+</tr>
+<tr>
+<td><code>size</code></td>
+<td><code>Number</code></td>
+<td>Required, minimum 1</td>
+<td>112</td>
+</tr>
+<tr>
+<td><code>image</code></td>
+<td><code>String</code></td>
+<td>Optional, default to an empty string</td>
+<td>A photo URL</td>
+</tr>
+</tbody></table></div>
+<p>A <strong>Number</strong> lets us compare prices by value. In the browser console, try these two lines.</p>
+<pre><code class="language-javascript">console.log(&#39;9&#39; &gt; &#39;100&#39;)
+console.log(9 &gt; 100)
+</code></pre>
+<p>The first gives <code>true</code>. JavaScript compares the first characters, and <code>&#39;9&#39;</code> comes after <code>&#39;1&#39;</code>. The second gives <code>false</code> because nine is smaller than one hundred.</p>
+<p>Even a number input sends text in our form. Mongoose uses the schema to turn <code>&#39;87500&#39;</code> into <code>87500</code>. <code>min</code> sets the smallest allowed value. <code>trim: true</code> removes spaces from both ends of a string.</p>
+<h2>2. Make the model</h2>
+<ul>
+<li>Create <code>models/listing.js</code>. Import Mongoose.</li>
+<li>Define <code>listingSchema</code> using the table. Include timestamps.</li>
+<li>Make the model named <code>Listing</code> and export it.</li>
+<li>Save prices in BHD and sizes in square metres. Leave the units out of the numbers.</li>
+</ul>
+<details>
+<summary><strong>💡 View the model solution</strong></summary>
+
+<pre><code class="language-bash">touch models/listing.js
+</code></pre>
+<p><strong><code>models/listing.js</code></strong></p>
+<pre><code class="language-javascript">const mongoose = require(&#39;mongoose&#39;)
+
+const listingSchema = new mongoose.Schema({
+  streetAddress: { type: String, required: true, trim: true },
+  city: { type: String, required: true, trim: true },
+  price: { type: Number, required: true, min: 0 },
+  size: { type: Number, required: true, min: 1 },
+  image: { type: String, default: &#39;&#39; }
+}, { timestamps: true })
+
+const Listing = mongoose.model(&#39;Listing&#39;, listingSchema)
+
+module.exports = Listing
+</code></pre>
+</details>
+
+<h2>3. Prepare the files</h2>
+<p>Make a <code>listings</code> folder inside <code>views</code>. Create the four EJS files in the chart. Create <code>controllers/listings.js</code> and require the Listing model in it. Leave the routes for the next part.</p>
+<details>
+<summary><strong>💡 View the file setup</strong></summary>
+
+<pre><code class="language-bash">mkdir -p views/listings
+touch views/listings/index.ejs views/listings/new.ejs
+touch views/listings/show.ejs views/listings/edit.ejs
+touch controllers/listings.js
+</code></pre>
+<p><strong><code>controllers/listings.js</code></strong></p>
+<pre><code class="language-javascript">const Listing = require(&#39;../models/listing&#39;)
+</code></pre>
+</details>
+
+<p><strong>Check</strong> the model in a second terminal from the app root.</p>
+<pre><code class="language-bash">node -e &quot;console.log(require(&#39;./models/listing&#39;).modelName)&quot;
+</code></pre>
+<p>You should see <code>Listing</code>. There are no records yet. No new CSS is needed here.</p>
+<hr>
+<p>← <a href="#listings">🎓 You Do · Listings</a>   ·   <a href="#home">All lessons</a>   ·   <a href="#listing-index">🎓 You Do 2 · Index</a> →</p>
+</article>
+<article id="listing-index" hidden><div class="eyebrow">Open House &nbsp; / &nbsp; 07 of 19</div><h1>🎓 You Do 2 · Index</h1><p><a href="#home">Open House</a> · <a href="#listings">Exercise checklist</a> · <a href="#sample-properties">Optional data</a></p>
+<p><strong>Learning objective:</strong> By the end of this lesson, students will be able to show an empty state or a row of listing cards.</p>
+<h2>1. Build the screen first</h2>
+<ul>
+<li>In <code>views/listings/index.ejs</code>, include the shared head and nav. Use <code>../partials/</code> from this folder.</li>
+<li>Add <code>&lt;main&gt;</code> and the heading <strong>Homes for sale</strong>.</li>
+<li>In the navbar, put a <strong>Listings</strong> link after the brand and before the <code>if</code>. Everyone can open <code>/listings</code>.</li>
+<li>In Home, add <strong>Browse listings</strong> just after <code>&lt;/header&gt;</code>.</li>
+</ul>
+<details>
+<summary><strong>💡 View the first screen and links</strong></summary>
+
+<p><strong><code>views/listings/index.ejs</code></strong></p>
+<pre><code class="language-html">&lt;%- include(&#39;../partials/head&#39;) %&gt;
+&lt;body&gt;
+  &lt;%- include(&#39;../partials/nav&#39;) %&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Homes for sale&lt;/h1&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p><strong><code>views/partials/nav.ejs</code></strong></p>
+<pre><code class="language-html">&lt;a href=&quot;/listings&quot;&gt;Listings&lt;/a&gt;
+</code></pre>
+<p><strong><code>views/home.ejs</code></strong></p>
+<pre><code class="language-html">&lt;p&gt;&lt;a href=&quot;/listings&quot;&gt;Browse listings&lt;/a&gt;&lt;/p&gt;
+</code></pre>
+</details>
+
+<h2>2. Send the array</h2>
+<ul>
+<li>In <code>controllers/listings.js</code>, write an async <code>index</code> function below the model import you already have. Use <code>Listing.find()</code>. Call the array <code>allListings</code>.</li>
+<li>Render <code>listings/index.ejs</code>. Pass the array and export <code>index</code>.</li>
+<li>In <code>server.js</code>, require the controller as <code>listingsCtrl</code> beside <code>authCtrl</code>. Connect <code>GET /listings</code>.</li>
+</ul>
+<details>
+<summary><strong>💡 View the controller and route</strong></summary>
+
+<p><strong><code>controllers/listings.js</code></strong></p>
+<pre><code class="language-javascript">const Listing = require(&#39;../models/listing&#39;)
+
+const index = async (req, res) =&gt; {
+  const allListings = await Listing.find()
+  res.render(&#39;listings/index.ejs&#39;, { allListings })
+}
+
+module.exports = {
+  index
+}
+</code></pre>
+<p>Add the import near the top of <code>server.js</code>.</p>
+<pre><code class="language-javascript">const listingsCtrl = require(&#39;./controllers/listings&#39;)
+</code></pre>
+<p>Add this line in the routes section.</p>
+<pre><code class="language-javascript">app.get(&#39;/listings&#39;, listingsCtrl.index)
+</code></pre>
+</details>
+
+<p><strong>Check</strong> the Listings link. Look for <code>GET /listings 200</code> in the terminal.</p>
+<h2>3. Turn each document into a card</h2>
+<ul>
+<li>If the array is empty, show <strong>No listings yet.</strong></li>
+<li>Add a <code>div</code> with class <code>cards</code>. Inside it, use <code>allListings.forEach</code>. Call each item <code>listing</code>.</li>
+<li>Each home gets an <code>article</code>. Show the photo when it has a URL. Otherwise show <strong>Photo coming soon</strong>.</li>
+<li>Put the size and <code>m²</code> in a paragraph with class <code>badge</code>. Add the city as an <code>h2</code>, then the address and price in BHD.</li>
+</ul>
+<details>
+<summary><strong>💡 View the complete Index page</strong></summary>
+
+<p><strong><code>views/listings/index.ejs</code></strong></p>
+<pre><code class="language-html">&lt;%- include(&#39;../partials/head&#39;) %&gt;
+&lt;body&gt;
+  &lt;%- include(&#39;../partials/nav&#39;) %&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Homes for sale&lt;/h1&gt;
+    &lt;% if (allListings.length === 0) { %&gt;
+      &lt;p&gt;No listings yet.&lt;/p&gt;
+    &lt;% } %&gt;
+    &lt;div class=&quot;cards&quot;&gt;
+      &lt;% allListings.forEach((listing) =&gt; { %&gt;
+        &lt;article&gt;
+          &lt;% if (listing.image) { %&gt;
+            &lt;img src=&quot;&lt;%= listing.image %&gt;&quot; alt=&quot;Property in &lt;%= listing.city %&gt;&quot;&gt;
+          &lt;% } else { %&gt;
+            &lt;p&gt;Photo coming soon&lt;/p&gt;
+          &lt;% } %&gt;
+          &lt;p class=&quot;badge&quot;&gt;&lt;%= listing.size %&gt; m²&lt;/p&gt;
+          &lt;h2&gt;&lt;%= listing.city %&gt;&lt;/h2&gt;
+          &lt;p&gt;&lt;%= listing.streetAddress %&gt;&lt;/p&gt;
+          &lt;p&gt;&lt;strong&gt;&lt;%= listing.price %&gt; BHD&lt;/strong&gt;&lt;/p&gt;
+        &lt;/article&gt;
+      &lt;% }) %&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</details>
+
+<h2>4. Add the card rules</h2>
+<p>Use these exact selectors in <code>public/style.css</code>. Keep your own palette.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Selector</th>
+<th>Rules to add</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.cards</code></td>
+<td>Flex row, wrap, medium gap</td>
+</tr>
+<tr>
+<td><code>article</code></td>
+<td>Medium padding, surface, thin border, shared radius</td>
+</tr>
+<tr>
+<td><code>.cards article</code></td>
+<td>Width of <code>21rem</code> with a maximum of <code>100%</code></td>
+</tr>
+<tr>
+<td><code>article img</code></td>
+<td>Block, full width, height <code>13rem</code>, crop with <code>object-fit: cover</code>, round the corners, medium bottom margin</td>
+</tr>
+<tr>
+<td><code>.badge</code></td>
+<td>Inline block, accent background, bold dark text, small padding, rounded corners</td>
+</tr>
+</tbody></table></div>
+<p><code>object-fit: cover</code> lets the browser crop a photo to fill its box without stretching it. <code>inline-block</code> lets the badge fit its text.</p>
+<details>
+<summary><strong>💡 View the CSS rules</strong></summary>
+
+<pre><code class="language-css">.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+article {
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.cards article {
+  width: 21rem;
+  max-width: 100%;
+}
+
+article img {
+  display: block;
+  width: 100%;
+  height: 13rem;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  margin-bottom: var(--space-md);
+}
+
+.badge {
+  display: inline-block;
+  background: var(--color-accent);
+  color: var(--color-text);
+  font-weight: bold;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius);
+}
+</code></pre>
+</details>
+
+<p><strong>Check</strong> the empty page now. Leave the loop in place. You will see the cards after you create a listing.</p>
+<hr>
+<p>← <a href="#listing-model">🎓 You Do 1 · Model and files</a>   ·   <a href="#home">All lessons</a>   ·   <a href="#listing-create">🎓 You Do 3 · New and Create</a> →</p>
+</article>
+<article id="listing-create" hidden><div class="eyebrow">Open House &nbsp; / &nbsp; 08 of 19</div><h1>🎓 You Do 3 · New and Create</h1><p><a href="#home">Open House</a> · <a href="#listings">Exercise checklist</a> · <a href="#sample-properties">Optional data</a></p>
+<p><strong>Learning objective:</strong> By the end of this lesson, students will be able to use a GET route for the form and a POST route to create a listing.</p>
+<h2>1. New shows the form</h2>
+<p>Start in <code>views/listings/new.ejs</code>. Include the head, navbar and <code>main</code>. Add a heading and a form with class <code>panel</code>. It sends <code>POST</code> to <code>/listings</code>. Match each label&#39;s <code>for</code> with its input&#39;s <code>id</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Label</th>
+<th>id</th>
+<th>name</th>
+<th>type</th>
+<th>Other attributes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Street address</td>
+<td><code>street-address</code></td>
+<td><code>streetAddress</code></td>
+<td>text</td>
+<td><code>required</code></td>
+</tr>
+<tr>
+<td>City</td>
+<td><code>city</code></td>
+<td><code>city</code></td>
+<td>text</td>
+<td><code>required</code></td>
+</tr>
+<tr>
+<td>Price (BHD)</td>
+<td><code>price</code></td>
+<td><code>price</code></td>
+<td>number</td>
+<td><code>min=&quot;0&quot; step=&quot;0.001&quot; required</code></td>
+</tr>
+<tr>
+<td>Size (m²)</td>
+<td><code>size</code></td>
+<td><code>size</code></td>
+<td>number</td>
+<td><code>min=&quot;1&quot; required</code></td>
+</tr>
+<tr>
+<td>Photo URL (optional)</td>
+<td><code>image</code></td>
+<td><code>image</code></td>
+<td>url</td>
+<td>Leave optional</td>
+</tr>
+</tbody></table></div>
+<p>Add a <strong>Create listing</strong> button. The price step allows three decimal places. Reuse the form styles from Sign In. No extra CSS is needed.</p>
+<p>Add <strong>New Listing</strong> just after <strong>Listings</strong> in <code>nav.ejs</code>. For now it sits outside the <code>if</code>.</p>
+<details>
+<summary><strong>💡 View the form and link</strong></summary>
+
+<p><strong><code>views/listings/new.ejs</code></strong></p>
+<pre><code class="language-html">&lt;%- include(&#39;../partials/head&#39;) %&gt;
+&lt;body&gt;
+  &lt;%- include(&#39;../partials/nav&#39;) %&gt;
+  &lt;main&gt;
+    &lt;h1&gt;New listing&lt;/h1&gt;
+    &lt;form class=&quot;panel&quot; action=&quot;/listings&quot; method=&quot;POST&quot;&gt;
+      &lt;label for=&quot;street-address&quot;&gt;Street address&lt;/label&gt;
+      &lt;input id=&quot;street-address&quot; name=&quot;streetAddress&quot; type=&quot;text&quot; required&gt;
+
+      &lt;label for=&quot;city&quot;&gt;City&lt;/label&gt;
+      &lt;input id=&quot;city&quot; name=&quot;city&quot; type=&quot;text&quot; required&gt;
+
+      &lt;label for=&quot;price&quot;&gt;Price (BHD)&lt;/label&gt;
+      &lt;input id=&quot;price&quot; name=&quot;price&quot; type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.001&quot; required&gt;
+
+      &lt;label for=&quot;size&quot;&gt;Size (m²)&lt;/label&gt;
+      &lt;input id=&quot;size&quot; name=&quot;size&quot; type=&quot;number&quot; min=&quot;1&quot; required&gt;
+
+      &lt;label for=&quot;image&quot;&gt;Photo URL (optional)&lt;/label&gt;
+      &lt;input id=&quot;image&quot; name=&quot;image&quot; type=&quot;url&quot;&gt;
+
+      &lt;button type=&quot;submit&quot;&gt;Create listing&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p><strong><code>views/partials/nav.ejs</code></strong></p>
+<pre><code class="language-html">&lt;a href=&quot;/listings/new&quot;&gt;New Listing&lt;/a&gt;
+</code></pre>
+</details>
+
+<h2>2. Connect the New page</h2>
+<p>Write and export <code>showNewForm</code>. Register <code>GET /listings/new</code>. Click the link and check the form before you try to submit.</p>
+<details>
+<summary><strong>💡 View the New action</strong></summary>
+
+<p><strong><code>controllers/listings.js</code></strong></p>
+<pre><code class="language-javascript">const showNewForm = (req, res) =&gt; {
+  res.render(&#39;listings/new.ejs&#39;)
+}
+
+module.exports = {
+  index,
+  showNewForm
+}
+</code></pre>
+<p><strong><code>server.js</code></strong></p>
+<pre><code class="language-javascript">app.get(&#39;/listings/new&#39;, listingsCtrl.showNewForm)
+</code></pre>
+</details>
+
+<p><img src="assets/new-listing.png" alt="New form filled with optional Manama sample data"></p>
+<h2>3. Create saves the form</h2>
+<ul>
+<li>In <code>create</code> build an object called <code>listingData</code>. Copy the five named fields from <code>req.body</code>.</li>
+<li>Pass it to <code>Listing.create</code>. Wait for it to finish, then redirect to the Index page.</li>
+<li>Export <code>create</code> and connect <code>POST /listings</code>.</li>
+</ul>
+<p>Writing the fields out makes it easy to see exactly what a visitor can change. Later, we will add a field that only the server may choose.</p>
+<details>
+<summary><strong>💡 View the Create action</strong></summary>
+
+<p><strong><code>controllers/listings.js</code></strong></p>
+<pre><code class="language-javascript">const create = async (req, res) =&gt; {
+  const listingData = {
+    streetAddress: req.body.streetAddress,
+    city: req.body.city,
+    price: req.body.price,
+    size: req.body.size,
+    image: req.body.image
+  }
+  await Listing.create(listingData)
+  res.redirect(&#39;/listings&#39;)
+}
+
+module.exports = {
+  index,
+  showNewForm,
+  create
+}
+</code></pre>
+<p><strong><code>server.js</code></strong></p>
+<pre><code class="language-javascript">app.post(&#39;/listings&#39;, listingsCtrl.create)
+</code></pre>
+</details>
+
+<h2>4. Test your cards</h2>
+<p>Use your own fictional properties or the <a href="#sample-properties">optional data and Pexels links</a>. Add one with a photo and another without. Refresh. Both should stay on the page.</p>
+<p>Look for <code>POST /listings 302</code> followed by <code>GET /listings 200</code>. The browser follows the redirect. In Compass, check that price and size are numbers.</p>
+<p>Shrink the window. Cards should move onto a new line. The image should keep its shape. We&#39;ll add the details link next.</p>
+<hr>
+<p>← <a href="#listing-index">🎓 You Do 2 · Index</a>   ·   <a href="#home">All lessons</a>   ·   <a href="#listing-show">🎓 You Do 4 · Show</a> →</p>
+</article>
+<article id="listing-show" hidden><div class="eyebrow">Open House &nbsp; / &nbsp; 09 of 19</div><h1>🎓 You Do 4 · Show</h1><p><a href="#home">Open House</a> · <a href="#listings">Exercise checklist</a> · <a href="#sample-properties">Optional data</a></p>
+<p><strong>Learning objective:</strong> By the end of this lesson, students will be able to load one listing from a URL parameter and display its details.</p>
+<h2>1. Make one link per card</h2>
+<p>In <code>views/listings/index.ejs</code>, add <strong>View details</strong> just before <code>&lt;/article&gt;</code>. Build the URL with the current <code>listing._id</code>. Here is the target after you add the link and sign in.</p>
+<p><img src="assets/cards.png" alt="Three cards with size badges, price and a View details link"></p>
+<h2>2. Build Show</h2>
+<p>In <code>views/listings/show.ejs</code>, include the shared partials and <code>main</code>. Add an <strong>All listings</strong> link above one <code>article</code>. Use <code>foundListing</code> for the city, street address, photo, size badge and price. Include the missing-photo message.</p>
+<details>
+<summary><strong>💡 View the link and Show page</strong></summary>
+
+<p><strong><code>views/listings/index.ejs</code></strong></p>
+<pre><code class="language-html">&lt;a href=&quot;/listings/&lt;%= listing._id %&gt;&quot;&gt;View details&lt;/a&gt;
+</code></pre>
+<p><strong><code>views/listings/show.ejs</code></strong></p>
+<pre><code class="language-html">&lt;%- include(&#39;../partials/head&#39;) %&gt;
+&lt;body&gt;
+  &lt;%- include(&#39;../partials/nav&#39;) %&gt;
+  &lt;main&gt;
+    &lt;p&gt;&lt;a href=&quot;/listings&quot;&gt;All listings&lt;/a&gt;&lt;/p&gt;
+    &lt;article&gt;
+      &lt;h1&gt;&lt;%= foundListing.city %&gt;&lt;/h1&gt;
+      &lt;p&gt;&lt;%= foundListing.streetAddress %&gt;&lt;/p&gt;
+      &lt;% if (foundListing.image) { %&gt;
+        &lt;img src=&quot;&lt;%= foundListing.image %&gt;&quot; alt=&quot;Property in &lt;%= foundListing.city %&gt;&quot;&gt;
+      &lt;% } else { %&gt;
+        &lt;p&gt;Photo coming soon&lt;/p&gt;
+      &lt;% } %&gt;
+      &lt;p class=&quot;badge&quot;&gt;&lt;%= foundListing.size %&gt; m²&lt;/p&gt;
+      &lt;h2&gt;&lt;%= foundListing.price %&gt; BHD&lt;/h2&gt;
+    &lt;/article&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</details>
+
+<h2>3. Let visitors see the whole photo</h2>
+<p>Append two rules to <code>public/style.css</code>. Limit <code>main &gt; article</code> to <code>46rem</code>. Set the height of <code>main &gt; article img</code> to <code>auto</code>. The <code>&gt;</code> selects a direct child. Index cards sit inside <code>.cards</code>, so they keep the fixed photo height.</p>
+<details>
+<summary><strong>💡 View the CSS rules</strong></summary>
+
+<pre><code class="language-css">main &gt; article {
+  max-width: 46rem;
+}
+
+main &gt; article img {
+  height: auto;
+}
+</code></pre>
+</details>
+
+<h2>4. Find one document</h2>
+<ul>
+<li>Write <code>show</code>. Use <code>Listing.findById</code> and <code>req.params.listingId</code>.</li>
+<li>If no listing matches, return the error page with status <code>404</code> and a short <code>message</code>.</li>
+<li>Otherwise render <code>listings/show.ejs</code> with <code>foundListing</code>.</li>
+<li>Export <code>show</code>. Register <code>GET /listings/:listingId</code> <strong>after</strong> <code>GET /listings/new</code>.</li>
+</ul>
+<details>
+<summary><strong>💡 View the Show action</strong></summary>
+
+<p><strong><code>controllers/listings.js</code></strong></p>
+<pre><code class="language-javascript">const show = async (req, res) =&gt; {
+  const foundListing = await Listing.findById(req.params.listingId)
+  if (!foundListing) {
+    return res.status(404).render(&#39;error.ejs&#39;, {
+      message: &#39;Listing unavailable.&#39;
+    })
+  }
+  res.render(&#39;listings/show.ejs&#39;, { foundListing })
+}
+
+module.exports = {
+  index,
+  showNewForm,
+  create,
+  show
+}
+</code></pre>
+<p><strong><code>server.js</code></strong></p>
+<pre><code class="language-javascript">app.get(&#39;/listings/:listingId&#39;, listingsCtrl.show)
+</code></pre>
+</details>
+
+<p><strong>Check</strong> two cards. The URL and property should change together. Click New Listing again. If Express treats <code>new</code> as an ID, move the New route above Show.</p>
+<blockquote>
+<p>💡 <code>:listingId</code> names a slot in the route. The browser link must contain an actual ID. The controller reads that value from <code>req.params.listingId</code>.</p>
+</blockquote>
+<hr>
+<p>← <a href="#listing-create">🎓 You Do 3 · New and Create</a>   ·   <a href="#home">All lessons</a>   ·   <a href="#listing-update">🎓 You Do 5 · Edit and Update</a> →</p>
+</article>
+<article id="listing-update" hidden><div class="eyebrow">Open House &nbsp; / &nbsp; 10 of 19</div><h1>🎓 You Do 5 · Edit and Update</h1><p><a href="#home">Open House</a> · <a href="#listings">Exercise checklist</a> · <a href="#sample-properties">Optional data</a></p>
+<p><strong>Learning objective:</strong> By the end of this lesson, students will be able to load an existing listing into a form and update that same document.</p>
+<h2>1. Start with the link and form</h2>
+<ul>
+<li>Put <strong>Edit listing</strong> inside the Show article after the price. Link to the current listing&#39;s URL followed by <code>/edit</code>.</li>
+<li>Copy <code>new.ejs</code> into <code>edit.ejs</code>. Change the heading and button text.</li>
+<li>Keep <code>class=&quot;panel&quot;</code> and the same labels, IDs and names. No new CSS is needed.</li>
+<li>Fill each <code>value</code> from <code>foundListing</code>. A placeholder alone will leave the input empty.</li>
+<li>Send <code>POST</code> to the current listing&#39;s URL with <code>?_method=PUT</code> at the end.</li>
+</ul>
+<details>
+<summary><strong>💡 View the Edit link and form</strong></summary>
+
+<p><strong><code>views/listings/show.ejs</code></strong></p>
+<pre><code class="language-html">&lt;a href=&quot;/listings/&lt;%= foundListing._id %&gt;/edit&quot;&gt;Edit listing&lt;/a&gt;
+</code></pre>
+<p><strong><code>views/listings/edit.ejs</code></strong></p>
+<pre><code class="language-html">&lt;%- include(&#39;../partials/head&#39;) %&gt;
+&lt;body&gt;
+  &lt;%- include(&#39;../partials/nav&#39;) %&gt;
+  &lt;main&gt;
+    &lt;h1&gt;Edit listing&lt;/h1&gt;
+    &lt;form class=&quot;panel&quot; action=&quot;/listings/&lt;%= foundListing._id %&gt;?_method=PUT&quot; method=&quot;POST&quot;&gt;
+      &lt;label for=&quot;street-address&quot;&gt;Street address&lt;/label&gt;
+      &lt;input id=&quot;street-address&quot; name=&quot;streetAddress&quot; type=&quot;text&quot; required
+        value=&quot;&lt;%= foundListing.streetAddress %&gt;&quot;&gt;
+
+      &lt;label for=&quot;city&quot;&gt;City&lt;/label&gt;
+      &lt;input id=&quot;city&quot; name=&quot;city&quot; type=&quot;text&quot; required
+        value=&quot;&lt;%= foundListing.city %&gt;&quot;&gt;
+
+      &lt;label for=&quot;price&quot;&gt;Price (BHD)&lt;/label&gt;
+      &lt;input id=&quot;price&quot; name=&quot;price&quot; type=&quot;number&quot; min=&quot;0&quot; step=&quot;0.001&quot; required
+        value=&quot;&lt;%= foundListing.price %&gt;&quot;&gt;
+
+      &lt;label for=&quot;size&quot;&gt;Size (m²)&lt;/label&gt;
+      &lt;input id=&quot;size&quot; name=&quot;size&quot; type=&quot;number&quot; min=&quot;1&quot; required
+        value=&quot;&lt;%= foundListing.size %&gt;&quot;&gt;
+
+      &lt;label for=&quot;image&quot;&gt;Photo URL (optional)&lt;/label&gt;
+      &lt;input id=&quot;image&quot; name=&quot;image&quot; type=&quot;url&quot;
+        value=&quot;&lt;%= foundListing.image %&gt;&quot;&gt;
+
+      &lt;button type=&quot;submit&quot;&gt;Save changes&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+</details>
+
+<h2>2. Fetch the current values</h2>
+<p>In <code>edit</code>, find the listing by ID. Reuse your missing-listing check. Render <code>listings/edit.ejs</code> and pass <code>foundListing</code>. Export the function and connect the Edit route.</p>
+<details>
+<summary><strong>💡 View the Edit action</strong></summary>
+
+<p><strong><code>controllers/listings.js</code></strong></p>
+<pre><code class="language-javascript">const edit = async (req, res) =&gt; {
+  const foundListing = await Listing.findById(req.params.listingId)
+  if (!foundListing) {
+    return res.status(404).render(&#39;error.ejs&#39;, {
+      message: &#39;Listing unavailable.&#39;
+    })
+  }
+  res.render(&#39;listings/edit.ejs&#39;, { foundListing })
+}
+
+module.exports = {
+  index,
+  showNewForm,
+  create,
+  show,
+  edit
+}
+</code></pre>
+<p><strong><code>server.js</code></strong></p>
+<pre><code class="language-javascript">app.get(&#39;/listings/:listingId/edit&#39;, listingsCtrl.edit)
+</code></pre>
+</details>
+
+<p><strong>Check</strong> the form before saving. Confirm that all five values match the property, including an empty photo field if you left it blank.</p>
+<h2>3. Save the changes</h2>
+<ul>
+<li>Build <code>listingData</code> with the same five fields as Create.</li>
+<li>Use <code>Listing.findByIdAndUpdate</code> with the route ID, the new values and <code>{ runValidators: true }</code>. This asks Mongoose to check the updated fields against the schema.</li>
+<li>Handle a missing record. Redirect to <strong>Show</strong> using the ID from the URL.</li>
+<li>Export <code>update</code>. Connect <code>PUT /listings/:listingId</code>.</li>
+</ul>
+<details>
+<summary><strong>💡 View the Update action</strong></summary>
+
+<p><strong><code>controllers/listings.js</code></strong></p>
+<pre><code class="language-javascript">const update = async (req, res) =&gt; {
+  const listingData = {
+    streetAddress: req.body.streetAddress,
+    city: req.body.city,
+    price: req.body.price,
+    size: req.body.size,
+    image: req.body.image
+  }
+  const updatedListing = await Listing.findByIdAndUpdate(
+    req.params.listingId, listingData, { runValidators: true }
+  )
+  if (!updatedListing) {
+    return res.status(404).render(&#39;error.ejs&#39;, {
+      message: &#39;Listing unavailable.&#39;
+    })
+  }
+  res.redirect(`/listings/${req.params.listingId}`)
+}
+
+module.exports = {
+  index,
+  showNewForm,
+  create,
+  show,
+  edit,
+  update
+}
+</code></pre>
+<p><strong><code>server.js</code></strong></p>
+<pre><code class="language-javascript">app.put(&#39;/listings/:listingId&#39;, listingsCtrl.update)
+</code></pre>
+</details>
+
+<p><strong>Check</strong> one price change. For example, change <code>87500</code> to <code>90000.125</code>. The Show URL should keep the same ID. Confirm the new value on Index. Clear a photo URL, save again and look for <strong>Photo coming soon</strong>. Only one document should have changed.</p>
+<hr>
+<p>← <a href="#listing-show">🎓 You Do 4 · Show</a>   ·   <a href="#home">All lessons</a>   ·   <a href="#listing-delete">🎓 You Do 6 · Delete</a> →</p>
+</article>
+<article id="listing-delete" hidden><div class="eyebrow">Open House &nbsp; / &nbsp; 11 of 19</div><h1>🎓 You Do 6 · Delete</h1><p><a href="#home">Open House</a> · <a href="#listings">Exercise checklist</a> · <a href="#sample-properties">Optional data</a></p>
+<p><strong>Learning objective:</strong> By the end of this lesson, students will be able to send a DELETE request from a form and remove exactly one document.</p>
+<h2>1. Add the controls</h2>
+<p>Inside <code>views/listings/show.ejs</code>, wrap the Edit link and a new form in a <code>div</code> with class <code>actions</code>. The form uses <code>POST</code>. Include the listing ID and <code>?_method=DELETE</code> in its action.</p>
+<p>Add a submit button with the class <code>delete-button</code> and text <strong>Delete listing</strong>. The ID is already in the URL, so this form needs no input.</p>
+<details>
+<summary><strong>💡 View the Show controls</strong></summary>
+
+<pre><code class="language-html">&lt;div class=&quot;actions&quot;&gt;
+  &lt;a href=&quot;/listings/&lt;%= foundListing._id %&gt;/edit&quot;&gt;Edit listing&lt;/a&gt;
+  &lt;form action=&quot;/listings/&lt;%= foundListing._id %&gt;?_method=DELETE&quot; method=&quot;POST&quot;&gt;
+    &lt;button class=&quot;delete-button&quot; type=&quot;submit&quot;&gt;Delete listing&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/div&gt;
+</code></pre>
+</details>
+
+<h2>2. Make Delete easy to spot</h2>
+<p>Append the following rules to <code>public/style.css</code>.</p>
+<ul>
+<li><code>.actions</code> uses Flexbox, centered items, wrapping and a medium gap.</li>
+<li><code>.delete-button</code> uses the danger color as its background.</li>
+<li><code>.delete-button:hover</code> uses the dark text color as its background.</li>
+</ul>
+<p>Keep the shared padding, shape and focus styles from <code>button</code>.</p>
+<details>
+<summary><strong>💡 View the CSS rules</strong></summary>
+
+<pre><code class="language-css">.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.delete-button {
+  background: var(--color-danger);
+}
+
+.delete-button:hover {
+  background: var(--color-text);
+}
+</code></pre>
+</details>
+
+<h2>3. Finish CRUD</h2>
+<p>Use <code>Listing.findByIdAndDelete</code> in <code>deleteListing</code>. Check for a missing listing. Redirect to Index after a successful delete. Export the function and connect <code>DELETE /listings/:listingId</code>.</p>
+<details>
+<summary><strong>💡 View the Delete action</strong></summary>
+
+<p><strong><code>controllers/listings.js</code></strong></p>
+<pre><code class="language-javascript">const deleteListing = async (req, res) =&gt; {
+  const deletedListing = await Listing.findByIdAndDelete(req.params.listingId)
+  if (!deletedListing) {
+    return res.status(404).render(&#39;error.ejs&#39;, {
+      message: &#39;Listing unavailable.&#39;
+    })
+  }
+  res.redirect(&#39;/listings&#39;)
+}
+
+module.exports = {
+  index,
+  showNewForm,
+  create,
+  show,
+  edit,
+  update,
+  deleteListing
+}
+</code></pre>
+<p><strong><code>server.js</code></strong></p>
+<pre><code class="language-javascript">app.delete(&#39;/listings/:listingId&#39;, listingsCtrl.deleteListing)
+</code></pre>
+</details>
+
+<h2>4. Check your work before adding middleware</h2>
+<ol>
+<li>Create one disposable home and save its Show URL.</li>
+<li>Edit its size. Make sure you still have the same number of cards.</li>
+<li>Delete that home. Check that every other card is still there.</li>
+<li>Reopen the saved URL. You should see <strong>Listing unavailable.</strong></li>
+<li>Confirm you have all seven routes, then continue to Part 7.</li>
+</ol>
+<details>
+<summary><strong>💡 Compare all seven routes before protection</strong></summary>
+
+<p><strong><code>server.js</code></strong></p>
+<pre><code class="language-javascript">app.get(&#39;/listings&#39;, listingsCtrl.index)
+app.get(&#39;/listings/new&#39;, listingsCtrl.showNewForm)
+app.post(&#39;/listings&#39;, listingsCtrl.create)
+app.get(&#39;/listings/:listingId&#39;, listingsCtrl.show)
+app.get(&#39;/listings/:listingId/edit&#39;, listingsCtrl.edit)
+app.put(&#39;/listings/:listingId&#39;, listingsCtrl.update)
+app.delete(&#39;/listings/:listingId&#39;, listingsCtrl.deleteListing)
+</code></pre>
+</details>
+
+<hr>
+<p>← <a href="#listing-update">🎓 You Do 5 · Edit and Update</a>   ·   <a href="#home">All lessons</a>   ·   <a href="#listing-access">🎓 You Do 7 · Protect the routes</a> →</p>
+</article>
+<article id="listing-access" hidden><div class="eyebrow">Open House &nbsp; / &nbsp; 12 of 19</div><h1>🎓 You Do 7 · Protect the routes</h1><p><a href="#home">Open House</a> · <a href="#listings">Exercise checklist</a> · <a href="#sample-properties">Optional data</a></p>
+<p><strong>Learning objective:</strong> By the end of this lesson, students will be able to keep reading public and require sign-in for Create, Update and Delete.</p>
+<h2>1. Change what guests see</h2>
+<ul>
+<li>Keep <strong>Listings</strong> available to everyone. Move <strong>New Listing</strong> inside the existing <code>if (user)</code> in <code>views/partials/nav.ejs</code>.</li>
+<li>In <code>views/listings/show.ejs</code> wrap the entire <code>.actions</code> block in <code>if (user)</code>.</li>
+<li>Keep the property details outside the condition. No CSS changes are needed.</li>
+</ul>
+<details>
+<summary><strong>💡 View the signed-in controls</strong></summary>
+
+<p><strong><code>views/partials/nav.ejs</code></strong></p>
+<pre><code class="language-html">&lt;nav&gt;
+  &lt;a class=&quot;brand&quot; href=&quot;/&quot;&gt;
+    &lt;img src=&quot;/logo.svg&quot; width=&quot;40&quot; height=&quot;40&quot; alt=&quot;&quot;&gt;
+    Open House
+  &lt;/a&gt;
+  &lt;a href=&quot;/listings&quot;&gt;Listings&lt;/a&gt;
+  &lt;% if (user) { %&gt;
+    &lt;a href=&quot;/listings/new&quot;&gt;New Listing&lt;/a&gt;
+    &lt;a href=&quot;/dashboard&quot;&gt;Dashboard&lt;/a&gt;
+    &lt;form action=&quot;/auth/signout?_method=DELETE&quot; method=&quot;POST&quot;&gt;
+      &lt;button type=&quot;submit&quot;&gt;Sign Out&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;% } else { %&gt;
+    &lt;a href=&quot;/auth/signin&quot;&gt;Sign In&lt;/a&gt;
+    &lt;a href=&quot;/auth/signup&quot;&gt;Sign Up&lt;/a&gt;
+  &lt;% } %&gt;
+&lt;/nav&gt;
+&lt;p id=&quot;loading&quot; role=&quot;status&quot; hidden&gt;
+  &lt;span class=&quot;spinner&quot;&gt;&lt;/span&gt; Working…
+&lt;/p&gt;
+</code></pre>
+<p>Replace only the <code>.actions</code> block on Show with this code.</p>
+<pre><code class="language-html">&lt;% if (user) { %&gt;
+  &lt;div class=&quot;actions&quot;&gt;
+    &lt;a href=&quot;/listings/&lt;%= foundListing._id %&gt;/edit&quot;&gt;Edit listing&lt;/a&gt;
+    &lt;form action=&quot;/listings/&lt;%= foundListing._id %&gt;?_method=DELETE&quot; method=&quot;POST&quot;&gt;
+      &lt;button class=&quot;delete-button&quot; type=&quot;submit&quot;&gt;Delete listing&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;
+&lt;% } %&gt;
+</code></pre>
+</details>
+
+<h2>2. Change what the server accepts</h2>
+<p>A visitor can type a URL without using our links. Find <code>isSignedIn</code> in <code>server.js</code>. It is already imported. In the existing route lines, place it between the path and the controller for the three writes. Protect the New and Edit forms too.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Keep public</th>
+<th>Require a session</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Index, Show</td>
+<td>New, Create, Edit, Update, Delete</td>
+</tr>
+</tbody></table></div>
+<p>Replace the old route lines. If you keep an unprotected copy above them, Express can run it first.</p>
+<details>
+<summary><strong>💡 View the protected routes</strong></summary>
+
+<p><strong><code>server.js</code></strong></p>
+<pre><code class="language-javascript">app.get(&#39;/listings&#39;, listingsCtrl.index)
+app.get(&#39;/listings/new&#39;, isSignedIn, listingsCtrl.showNewForm)
+app.post(&#39;/listings&#39;, isSignedIn, listingsCtrl.create)
+app.get(&#39;/listings/:listingId&#39;, listingsCtrl.show)
+app.get(&#39;/listings/:listingId/edit&#39;, isSignedIn, listingsCtrl.edit)
+app.put(&#39;/listings/:listingId&#39;, isSignedIn, listingsCtrl.update)
+app.delete(&#39;/listings/:listingId&#39;, isSignedIn, listingsCtrl.deleteListing)
+</code></pre>
+</details>
+
+<h2>3. Test the server</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Expected result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sign in, open New, then sign out in a second tab of the same browser</td>
+<td>The first tab still shows the form</td>
+</tr>
+<tr>
+<td>Submit the old form</td>
+<td>The server sends you to Sign In. No listing is added</td>
+</tr>
+<tr>
+<td>Type <code>/listings/new</code> or reopen an Edit URL while signed out</td>
+<td>The server sends you to Sign In</td>
+</tr>
+<tr>
+<td>Browse Index and Show as a guest</td>
+<td>Both still work. Edit and Delete are hidden</td>
+</tr>
+<tr>
+<td>Sign back in and repeat CRUD</td>
+<td>All four operations work</td>
+</tr>
+</tbody></table></div>
+<p>Try the two-tab test with an Edit form too. Check the original price after signing back in.</p>
+<h2>4. Save a checkpoint</h2>
+<pre><code class="language-bash">git status
+git add .
+git commit -m &quot;Build listings and protect changes with isSignedIn&quot;
+</code></pre>
+<p><strong>Stop here for the group discussion.</strong> Any signed-in account can currently edit another member&#39;s listing. Our documents have no field that tells us who posted each home.</p>
+<details>
+<summary><strong>💡 Compare the whole listings controller at this checkpoint</strong></summary>
+
+<p><strong><code>controllers/listings.js</code></strong></p>
+<pre><code class="language-javascript">const Listing = require(&#39;../models/listing&#39;)
+
+const index = async (req, res) =&gt; {
+  const allListings = await Listing.find()
+  res.render(&#39;listings/index.ejs&#39;, { allListings })
+}
+
+const showNewForm = (req, res) =&gt; {
+  res.render(&#39;listings/new.ejs&#39;)
+}
+
+const create = async (req, res) =&gt; {
+  const listingData = {
+    streetAddress: req.body.streetAddress,
+    city: req.body.city,
+    price: req.body.price,
+    size: req.body.size,
+    image: req.body.image
+  }
+  await Listing.create(listingData)
+  res.redirect(&#39;/listings&#39;)
+}
+
+const show = async (req, res) =&gt; {
+  const foundListing = await Listing.findById(req.params.listingId)
+  if (!foundListing) {
+    return res.status(404).render(&#39;error.ejs&#39;, {
+      message: &#39;Listing unavailable.&#39;
+    })
+  }
+  res.render(&#39;listings/show.ejs&#39;, { foundListing })
+}
+
+const edit = async (req, res) =&gt; {
+  const foundListing = await Listing.findById(req.params.listingId)
+  if (!foundListing) {
+    return res.status(404).render(&#39;error.ejs&#39;, {
+      message: &#39;Listing unavailable.&#39;
+    })
+  }
+  res.render(&#39;listings/edit.ejs&#39;, { foundListing })
+}
+
+const update = async (req, res) =&gt; {
+  const listingData = {
+    streetAddress: req.body.streetAddress,
+    city: req.body.city,
+    price: req.body.price,
+    size: req.body.size,
+    image: req.body.image
+  }
+  const updatedListing = await Listing.findByIdAndUpdate(
+    req.params.listingId, listingData, { runValidators: true }
+  )
+  if (!updatedListing) {
+    return res.status(404).render(&#39;error.ejs&#39;, {
+      message: &#39;Listing unavailable.&#39;
+    })
+  }
+  res.redirect(`/listings/${req.params.listingId}`)
+}
+
+const deleteListing = async (req, res) =&gt; {
+  const deletedListing = await Listing.findByIdAndDelete(req.params.listingId)
+  if (!deletedListing) {
+    return res.status(404).render(&#39;error.ejs&#39;, {
+      message: &#39;Listing unavailable.&#39;
+    })
+  }
+  res.redirect(&#39;/listings&#39;)
+}
+
+module.exports = {
+  index,
+  showNewForm,
+  create,
+  show,
+  edit,
+  update,
+  deleteListing
+}
+</code></pre>
+</details>
+
+<hr>
+<p>← <a href="#listing-delete">🎓 You Do 6 · Delete</a>   ·   <a href="#home">All lessons</a>   ·   <a href="#ownership">Listing ownership</a> →</p>
+</article>
+<article id="ownership" hidden><div class="eyebrow">Open House &nbsp; / &nbsp; 13 of 19</div><h1>Listing ownership</h1><p><a href="#home">Open House</a></p>
+<p><strong>Learning objective:</strong> By the end of this lesson, students will be able to connect each new listing to the signed-in member who posted it.</p>
+<p>Fatima posts a flat in Manama. Sara signs in and opens it. Right now both people can use Edit. The session tells us who is visiting. We also need to know who posted the flat.</p>
+<h2>Read our first ERD</h2>
+<p>An <strong>entity–relationship diagram</strong> (ERD) is a drawing of the things we store and how they connect. Each box names an entity and lists its fields. A line names a relationship. The numbers tell us how many.</p>
+<p><img src="assets/erd-1.svg" alt="One user can own zero or more listings. Each listing has one owner."></p>
+<p><em>AI-assisted diagram. One user can own zero or more listings. Each listing has one owner.</em></p>
+<p>Start at <strong>User</strong> and read toward <strong>Listing</strong>. The mark beside Listing is <code>0..*</code>. Fatima can have no listings or many. Read back toward User. The <code>1</code> tells us that a listing has one owner. This is <strong>one-to-many</strong>.</p>
+<h2>Follow a single ID</h2>
+<p>Imagine these records in Compass. We have shortened the IDs for this example.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Collection</th>
+<th>_id</th>
+<th>Other fields</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>users</td>
+<td>U1</td>
+<td>username = Fatima</td>
+</tr>
+<tr>
+<td>users</td>
+<td>U2</td>
+<td>username = Sara</td>
+</tr>
+<tr>
+<td>listings</td>
+<td>L1</td>
+<td>city = Manama, owner = U1</td>
+</tr>
+<tr>
+<td>listings</td>
+<td>L2</td>
+<td>city = Saar, owner = U1</td>
+</tr>
+</tbody></table></div>
+<p>The repeated <code>U1</code> is a <strong>reference</strong>. Each listing points to the same User. If Fatima changes her username, we can look up the current name using the same ID.</p>
+<p><strong>If you know SQL</strong>, this is like a <code>listings.owner_id</code> column pointing to <code>users.id</code>. Mongoose&#39;s <code>ref</code> names the model to look up. It does not enforce a SQL foreign-key constraint or delete other documents automatically.</p>
+<p><strong>Why put the ID here?</strong> Each listing needs just one value. An array of listing IDs on User could grow as the user adds homes. Saving both directions would also give us two places to update.</p>
+<h2>1. Keep the practice records</h2>
+<p>Earlier listings have no owner. Adding a required field cannot tell us who created them. Keep the practice database intact.</p>
+<ol>
+<li>Sign out. Stop nodemon with <strong>Ctrl+C</strong>.</li>
+<li>In <code>.env</code> change only the database name from <code>open_house_practice</code> to <code>open_house_owners</code>. Keep the secret. With local MongoDB use this line.</li>
+</ol>
+<pre><code class="language-text">MONGODB_URI=mongodb://127.0.0.1:27017/open_house_owners
+</code></pre>
+<ol start="3">
+<li>Run <code>nodemon server.js</code>. Check the new database name in the terminal.</li>
+<li>Sign up again as Fatima and confirm that Listings is empty. This database has its own accounts and sessions.</li>
+</ol>
+<blockquote>
+<p>💡 On a real project we would plan how to assign older records using reliable account data. Here a separate practice database lets us keep both versions.</p>
+</blockquote>
+<h2>2. Show the publisher on New</h2>
+<p>In <code>views/listings/new.ejs</code> add this line under the heading and above the form.</p>
+<pre><code class="language-html">&lt;p&gt;Posting as &lt;strong&gt;&lt;%= user.username %&gt;&lt;/strong&gt;&lt;/p&gt;
+</code></pre>
+<p>Reload New. The name comes from the session. The server already knows the user ID. A form field could be changed by a visitor.</p>
+<h2>3. Add the reference</h2>
+<p>In <code>models/listing.js</code> put a comma after the <code>image</code> field. Add this field inside <code>listingSchema</code>.</p>
+<pre><code class="language-javascript">  owner: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: &#39;User&#39;,
+    required: true
+  }
+</code></pre>
+<ul>
+<li><code>ObjectId</code> is the type Mongoose uses for these document IDs.</li>
+<li><code>ref: &#39;User&#39;</code> matches the model name in <code>models/user.js</code>.</li>
+<li><code>required: true</code> means each new listing must have an owner.</li>
+</ul>
+<h2>4. Attach the ID when creating a home</h2>
+<p>In <code>controllers/listings.js</code> add one line inside <code>create</code> immediately before <code>await Listing.create(listingData)</code>.</p>
+<pre><code class="language-javascript">listingData.owner = req.session.user._id
+</code></pre>
+<p>The browser sends the five editable values. The server adds the owner. Keep <code>owner</code> out of the Edit form and out of the update data.</p>
+<details>
+<summary><strong>💡 Check the whole Create function</strong></summary>
+
+<pre><code class="language-javascript">const create = async (req, res) =&gt; {
+  const listingData = {
+    streetAddress: req.body.streetAddress,
+    city: req.body.city,
+    price: req.body.price,
+    size: req.body.size,
+    image: req.body.image
+  }
+  listingData.owner = req.session.user._id
+  await Listing.create(listingData)
+  res.redirect(&#39;/listings&#39;)
+}
+</code></pre>
+</details>
+
+<h2>🎓 You Do</h2>
+<p>Create two listings while signed in as Fatima. Open <code>open_house_owners</code> in Compass. Find Fatima&#39;s <code>_id</code> in <code>users</code>. Compare it with both <code>owner</code> values in <code>listings</code>. The listings should have different IDs of their own and the same owner ID.</p>
+<p>Save one Show URL. We will use it to test a second account. Stay on local practice data until the next step protects changes.</p>
+<hr>
+<p>← <a href="#listing-access">🎓 You Do 7 · Protect the routes</a>   ·   <a href="#home">All lessons</a>   ·   <a href="#owner-access">Owner names and permissions</a> →</p>
+</article>
+<article id="owner-access" hidden><div class="eyebrow">Open House &nbsp; / &nbsp; 14 of 19</div><h1>Owner names and permissions</h1><p><a href="#home">Open House</a></p>
+<p><strong>Learning objective:</strong> By the end of this lesson, students will be able to display a username and restrict changes to the listing owner.</p>
+<h2>1. Decide what Show should display</h2>
+<p>Fatima opens her own listing. She should see her name, a badge and the controls. Sara should see the name without the controls. Guests should still be able to read the page.</p>
+<p>In <code>views/listings/show.ejs</code> replace the entire <code>if (user)</code> that wraps the actions. Keep this block inside the article, below the price. We&#39;ll supply <code>isOwner</code> in the next step, so wait to refresh.</p>
+<pre><code class="language-html">&lt;% if (foundListing.owner) { %&gt;
+  &lt;p&gt;Listed by &lt;%= foundListing.owner.username %&gt;&lt;/p&gt;
+&lt;% } else { %&gt;
+  &lt;p&gt;Owner unavailable&lt;/p&gt;
+&lt;% } %&gt;
+
+&lt;% if (isOwner) { %&gt;
+  &lt;p class=&quot;badge&quot;&gt;Your listing&lt;/p&gt;
+  &lt;div class=&quot;actions&quot;&gt;
+    &lt;a href=&quot;/listings/&lt;%= foundListing._id %&gt;/edit&quot;&gt;Edit listing&lt;/a&gt;
+    &lt;form action=&quot;/listings/&lt;%= foundListing._id %&gt;?_method=DELETE&quot; method=&quot;POST&quot;&gt;
+      &lt;button class=&quot;delete-button&quot; type=&quot;submit&quot;&gt;Delete listing&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;/div&gt;
+&lt;% } %&gt;
+</code></pre>
+<p>The accent color and spacing for <code>.badge</code> and <code>.actions</code> already exist. We can reuse them.</p>
+<h2>2. Look up the owner</h2>
+<p>In Compass, <code>owner</code> holds one ID. To display a name, we need a second piece of data. Add <code>.populate(&#39;owner&#39;, &#39;username&#39;)</code> to the lookup in <code>show</code>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What <code>owner</code> looks like, with a shortened ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Stored in MongoDB</td>
+<td><code>U1</code></td>
+</tr>
+<tr>
+<td>Returned by populate</td>
+<td><code>{ _id: U1, username: &#39;Fatima&#39; }</code></td>
+</tr>
+<tr>
+<td>What EJS can print</td>
+<td><code>foundListing.owner.username</code></td>
+</tr>
+</tbody></table></div>
+<p><code>populate</code> asks Mongoose to fetch the user for this result. We request the username. The ID is included too. The stored listing still contains the ID. If the referenced user no longer exists, we can get <code>null</code>.</p>
+<p>Replace <code>show</code> in <code>controllers/listings.js</code>.</p>
+<pre><code class="language-javascript">const show = async (req, res) =&gt; {
+  const foundListing = await Listing.findById(req.params.listingId)
+    .populate(&#39;owner&#39;, &#39;username&#39;)
+  if (!foundListing) {
+    return res.status(404).render(&#39;error.ejs&#39;, {
+      message: &#39;Listing unavailable.&#39;
+    })
+  }
+
+  let isOwner = false
+  if (req.session.user &amp;&amp; foundListing.owner) {
+    isOwner = foundListing.owner._id.equals(req.session.user._id)
+  }
+
+  res.render(&#39;listings/show.ejs&#39;, { foundListing, isOwner })
+}
+</code></pre>
+<p>Start with <code>isOwner</code> set to <code>false</code>. Check for both a session and an owner before reading their IDs. <code>.equals()</code> compares the ID values. One may be a Mongoose ObjectId and the other a string from the session.</p>
+<p><strong>Check</strong> Show while signed in as Fatima. Sign out. The name should stay and the controls should disappear.</p>
+<h2>3. Protect the three actions on the server</h2>
+<p><strong>Authentication</strong> checks who signed in. <strong>Authorization</strong> checks whether that account can change this specific listing. Hiding a button is only the first step.</p>
+<p>Imagine Sara types Fatima&#39;s Edit URL. We want the database to find a document only when <strong>both</strong> conditions match.</p>
+<pre><code class="language-javascript">  const filter = {
+    _id: req.params.listingId,
+    owner: req.session.user._id
+  }
+</code></pre>
+<p>The first value identifies the listing in the URL. The second identifies the visitor. A search by ID alone cannot check both. Replace these functions in <code>controllers/listings.js</code>. Keep <code>isSignedIn</code> on the routes.</p>
+<h3>Edit</h3>
+<p>Use <code>findOne</code> with a filter. Only the owner can load the Edit form.</p>
+<pre><code class="language-javascript">const edit = async (req, res) =&gt; {
+  const filter = {
+    _id: req.params.listingId,
+    owner: req.session.user._id
+  }
+  const foundListing = await Listing.findOne(filter)
+  if (!foundListing) {
+    return res.status(404).render(&#39;error.ejs&#39;, {
+      message: &#39;Listing unavailable.&#39;
+    })
+  }
+  res.render(&#39;listings/edit.ejs&#39;, { foundListing })
+}
+</code></pre>
+<h3>Update</h3>
+<p>The update itself checks the same filter. A visitor can submit an old form even if they can no longer open Edit.</p>
+<pre><code class="language-javascript">const update = async (req, res) =&gt; {
+  const listingData = {
+    streetAddress: req.body.streetAddress,
+    city: req.body.city,
+    price: req.body.price,
+    size: req.body.size,
+    image: req.body.image
+  }
+  const filter = {
+    _id: req.params.listingId,
+    owner: req.session.user._id
+  }
+  const updatedListing = await Listing.findOneAndUpdate(
+    filter, listingData, { runValidators: true }
+  )
+  if (!updatedListing) {
+    return res.status(404).render(&#39;error.ejs&#39;, {
+      message: &#39;Listing unavailable.&#39;
+    })
+  }
+  res.redirect(`/listings/${req.params.listingId}`)
+}
+</code></pre>
+<h3>Delete</h3>
+<p>Use the filter again in the delete request. A missing record and one owned by somebody else get the same response.</p>
+<pre><code class="language-javascript">const deleteListing = async (req, res) =&gt; {
+  const filter = {
+    _id: req.params.listingId,
+    owner: req.session.user._id
+  }
+  const deletedListing = await Listing.findOneAndDelete(filter)
+  if (!deletedListing) {
+    return res.status(404).render(&#39;error.ejs&#39;, {
+      message: &#39;Listing unavailable.&#39;
+    })
+  }
+  res.redirect(&#39;/listings&#39;)
+}
+</code></pre>
+<h2>🎓 You Do</h2>
+<ol>
+<li>Add the owner&#39;s name on each Index card using <code>listing.owner.username</code>. Put it above <strong>View details</strong>. Guard against a missing owner.</li>
+<li>Update <code>index</code> to populate the username. Keep the query that finds all listings.</li>
+<li>Sign in as Fatima and copy the Edit URL. Open the same URL as Sara in a private window. Expect <strong>Listing unavailable.</strong></li>
+<li>Return to Fatima&#39;s window. Change a price and check the owner stayed the same.</li>
+</ol>
+<details>
+<summary><strong>💡 View the Index solution</strong></summary>
+
+<p><strong><code>views/listings/index.ejs</code></strong></p>
+<pre><code class="language-html">&lt;% if (listing.owner) { %&gt;
+  &lt;p&gt;Listed by &lt;%= listing.owner.username %&gt;&lt;/p&gt;
+&lt;% } %&gt;
+</code></pre>
+<p><strong><code>controllers/listings.js</code></strong></p>
+<pre><code class="language-javascript">const index = async (req, res) =&gt; {
+  const allListings = await Listing.find().populate(&#39;owner&#39;, &#39;username&#39;)
+  res.render(&#39;listings/index.ejs&#39;, { allListings })
+}
+</code></pre>
+</details>
+
+<p><strong>Test a real write.</strong> Open Edit as Fatima. Leave it open. In another tab in the <strong>same</strong> browser, sign out and sign in as Sara. Submit the first tab&#39;s form. You should get the alert. Check that the original value is still in Compass.</p>
+<hr>
+<hr>
+<h2>❓❓🙋‍♀️ Which line stops another signed-in user from saving a change?</h2>
+<p>➡ <code>owner: req.session.user._id</code> in the update filter. The ID from the URL must match a listing owned by the current account.</p>
+<hr>
+<hr>
+<hr>
+<p>← <a href="#ownership">Listing ownership</a>   ·   <a href="#home">All lessons</a>   ·   <a href="#favorites">Favorites</a> →</p>
+</article>
+<article id="favorites" hidden><div class="eyebrow">Open House &nbsp; / &nbsp; 15 of 19</div><h1>Favorites</h1><p><a href="#home">Open House</a></p>
+<p><strong>Learning objective:</strong> By the end of this lesson, students will be able to store an array of user references and toggle one account’s favorite.</p>
+<p>Sara likes two homes. Noor likes one of the same homes. Both people need to save the same listing. A single <code>owner</code> field has a different job, so we will keep it and add a second relationship.</p>
+<p><img src="assets/erd-2.svg" alt="Each user can favorite many listings. Each listing can be saved by many users. Ownership still has one user per listing."></p>
+<p><em>AI-assisted diagram. Each user can favorite many listings. Each listing can be saved by many users. Ownership still has one user per listing.</em></p>
+<h2>Read two examples</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Listing</th>
+<th>owner</th>
+<th>favoritedByUsers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>L1 in Manama</td>
+<td>Fatima</td>
+<td>[Sara, Noor]</td>
+</tr>
+<tr>
+<td>L2 in Saar</td>
+<td>Fatima</td>
+<td>[Sara]</td>
+</tr>
+</tbody></table></div>
+<p>Read across L1 to see two people. Read down the last column to see Sara twice. This is <strong>many-to-many</strong>. The table uses names to help us read it. We will save IDs.</p>
+<p><strong>SQL comparison.</strong> A common design uses a <code>favorites</code> table with a <code>user_id</code> and a <code>listing_id</code> per row. For L1 and L2 we would need three rows.</p>
+<p><strong>Why this side?</strong> Show already loads a listing. Keeping the array here makes its count easy to display. An array on User would also work for a small app focused on personal saved lists. For very popular listings or a saved date per favorite, a separate Favorites collection is worth considering.</p>
+<h2>1. Design the buttons first</h2>
+<p>In <code>views/listings/show.ejs</code> add this section <strong>after</strong> the property article, still inside <code>main</code>. Keep it outside <code>if (isOwner)</code>. Any signed-in member can save a home, including their own.</p>
+<p>Wait to refresh until Step 3. The page needs the new array and a value named <code>userHasFavorited</code>.</p>
+<pre><code class="language-html">&lt;section&gt;
+  &lt;h2&gt;Favorites (&lt;%= foundListing.favoritedByUsers.length %&gt;)&lt;/h2&gt;
+  &lt;% if (!user) { %&gt;
+    &lt;a href=&quot;/auth/signin&quot;&gt;Sign in to save this home&lt;/a&gt;
+  &lt;% } else if (userHasFavorited) { %&gt;
+    &lt;form action=&quot;/listings/&lt;%= foundListing._id %&gt;/favorites?_method=DELETE&quot; method=&quot;POST&quot;&gt;
+      &lt;button type=&quot;submit&quot;&gt;Remove from favorites&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;% } else { %&gt;
+    &lt;form action=&quot;/listings/&lt;%= foundListing._id %&gt;/favorites&quot; method=&quot;POST&quot;&gt;
+      &lt;button type=&quot;submit&quot;&gt;Add to favorites&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;% } %&gt;
+&lt;/section&gt;
+</code></pre>
+<p>Both forms point to the same URL. The method tells Express which action to take. The session tells it who is saving the property.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Method</th>
+<th>URL</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Add to favorites</td>
+<td>POST</td>
+<td><code>/listings/:listingId/favorites</code></td>
+</tr>
+<tr>
+<td>Remove from favorites</td>
+<td>DELETE</td>
+<td><code>/listings/:listingId/favorites</code></td>
+</tr>
+</tbody></table></div>
+<p>In <code>public/style.css</code> add a little space and a divider for sections. The two forms reuse the normal button styles.</p>
+<pre><code class="language-css">section {
+  margin-top: var(--space-lg);
+  max-width: 46rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-md);
+}
+</code></pre>
+<h2>2. Make room for IDs</h2>
+<p>Add a comma after the <code>owner</code> field in <code>models/listing.js</code>. Add this inside the listing schema.</p>
+<pre><code class="language-javascript">  favoritedByUsers: [{
+    type: mongoose.Schema.Types.ObjectId,
+    ref: &#39;User&#39;
+  }]
+</code></pre>
+<p>The square brackets mean <strong>array</strong>. Each item is a reference to one User. Mongoose gives this array an empty default. A new listing can start with zero favorites.</p>
+<h2>3. Decide which button to display</h2>
+<p>Start with <code>false</code>. For a signed-in visitor, compare each saved ID with their session ID. Once we find a match we keep <code>true</code>. We can answer this question from IDs alone, so we do not need to populate the array.</p>
+<p>Replace <code>show</code> in <code>controllers/listings.js</code>. Keep the owner code.</p>
+<pre><code class="language-javascript">const show = async (req, res) =&gt; {
+  const foundListing = await Listing.findById(req.params.listingId)
+    .populate(&#39;owner&#39;, &#39;username&#39;)
+  if (!foundListing) {
+    return res.status(404).render(&#39;error.ejs&#39;, {
+      message: &#39;Listing unavailable.&#39;
+    })
+  }
+
+  let isOwner = false
+  if (req.session.user &amp;&amp; foundListing.owner) {
+    isOwner = foundListing.owner._id.equals(req.session.user._id)
+  }
+
+  let userHasFavorited = false
+  if (req.session.user) {
+    foundListing.favoritedByUsers.forEach((userId) =&gt; {
+      if (userId.equals(req.session.user._id)) {
+        userHasFavorited = true
+      }
+    })
+  }
+
+  res.render(&#39;listings/show.ejs&#39;, {
+    foundListing,
+    isOwner,
+    userHasFavorited
+  })
+}
+</code></pre>
+<p><strong>Check</strong> Show before clicking the button. A guest sees a sign-in link. A member sees <strong>Add to favorites</strong> on an unsaved home.</p>
+<h2>4. Save a favorite</h2>
+<p>Add <code>favorite</code> above <code>module.exports</code> in <code>controllers/listings.js</code>.</p>
+<pre><code class="language-javascript">const favorite = async (req, res) =&gt; {
+  const foundListing = await Listing.findByIdAndUpdate(req.params.listingId, {
+    $addToSet: { favoritedByUsers: req.session.user._id }
+  })
+  if (!foundListing) {
+    return res.status(404).render(&#39;error.ejs&#39;, {
+      message: &#39;Listing unavailable.&#39;
+    })
+  }
+  res.redirect(`/listings/${req.params.listingId}`)
+}
+</code></pre>
+<p><code>$addToSet</code> adds the ID only if it is missing. A repeated request from Sara should still count as one favorite. A plain array push would allow the same ID twice.</p>
+<p>Add <code>favorite</code> to the existing exports object. In <code>server.js</code> add this line after the listing routes.</p>
+<pre><code class="language-javascript">app.post(&#39;/listings/:listingId/favorites&#39;, isSignedIn, listingsCtrl.favorite)
+</code></pre>
+<p><strong>Test</strong> Add to favorites. Watch the count go from 0 to 1. Refresh the page. The button should now say <strong>Remove from favorites</strong>.</p>
+<h2>🎓 You Do</h2>
+<p>Implement <strong>Remove from favorites</strong>. You already have the form.</p>
+<ul>
+<li>Write <code>unfavorite</code>. Use <code>$pull</code> to remove the signed-in user&#39;s ID from <code>favoritedByUsers</code>.</li>
+<li>Keep the missing-record check. Redirect to the same Show page.</li>
+<li>Export the new function and add a protected <code>DELETE</code> route on the same path.</li>
+</ul>
+<details>
+<summary><strong>💡 View the Remove solution</strong></summary>
+
+<p><strong><code>controllers/listings.js</code></strong></p>
+<pre><code class="language-javascript">const unfavorite = async (req, res) =&gt; {
+  const foundListing = await Listing.findByIdAndUpdate(req.params.listingId, {
+    $pull: { favoritedByUsers: req.session.user._id }
+  })
+  if (!foundListing) {
+    return res.status(404).render(&#39;error.ejs&#39;, {
+      message: &#39;Listing unavailable.&#39;
+    })
+  }
+  res.redirect(`/listings/${req.params.listingId}`)
+}
+
+module.exports = {
+  index,
+  showNewForm,
+  create,
+  show,
+  edit,
+  update,
+  deleteListing,
+  favorite,
+  unfavorite
+}
+</code></pre>
+<p><strong><code>server.js</code></strong></p>
+<pre><code class="language-javascript">app.delete(&#39;/listings/:listingId/favorites&#39;, isSignedIn, listingsCtrl.unfavorite)
+</code></pre>
+</details>
+
+<p><strong>Check with two accounts.</strong> Save one home as Sara and as Noor. The count should be 2. Remove it as Noor. Sara should still see <strong>Remove from favorites</strong> and a count of 1. In Compass, confirm that <code>owner</code> never changed.</p>
+<hr>
+<p>← <a href="#owner-access">Owner names and permissions</a>   ·   <a href="#home">All lessons</a>   ·   <a href="#dashboard">My listings and favorites</a> →</p>
+</article>
+<article id="dashboard" hidden><div class="eyebrow">Open House &nbsp; / &nbsp; 16 of 19</div><h1>My listings and favorites</h1><p><a href="#home">Open House</a></p>
+<p><strong>Learning objective:</strong> By the end of this lesson, students will be able to use the current user ID to find two different sets of listings.</p>
+<p>Sara has saved homes across Bahrain. She does not want to open every property to find them again. The starter already has a protected Dashboard. We can use that page.</p>
+<p><img src="assets/dashboard.png" alt="Dashboard with links to the current member’s listings and an empty favorites list"></p>
+<h2>1. Give each list its own heading</h2>
+<p>Replace <code>views/dashboard.ejs</code>. Both sections reuse the rules from Favorites. Wait to refresh until the controller supplies both arrays.</p>
+<pre><code class="language-html">&lt;%- include(&#39;./partials/head&#39;) %&gt;
+&lt;body&gt;
+  &lt;%- include(&#39;./partials/nav&#39;) %&gt;
+  &lt;main&gt;
+    &lt;h1&gt;&lt;%= user.username %&gt;’s dashboard&lt;/h1&gt;
+    &lt;section&gt;
+      &lt;h2&gt;My listings&lt;/h2&gt;
+      &lt;% if (myListings.length === 0) { %&gt;
+        &lt;p&gt;You haven’t posted a listing yet.&lt;/p&gt;
+      &lt;% } %&gt;
+      &lt;% myListings.forEach((listing) =&gt; { %&gt;
+        &lt;p&gt;
+          &lt;a href=&quot;/listings/&lt;%= listing._id %&gt;&quot;&gt;
+            &lt;%= listing.streetAddress %&gt;, &lt;%= listing.city %&gt;
+          &lt;/a&gt;
+        &lt;/p&gt;
+      &lt;% }) %&gt;
+    &lt;/section&gt;
+    &lt;section&gt;
+      &lt;h2&gt;My favorites&lt;/h2&gt;
+      &lt;% if (myFavorites.length === 0) { %&gt;
+        &lt;p&gt;Save a home to see it here.&lt;/p&gt;
+      &lt;% } %&gt;
+      &lt;% myFavorites.forEach((listing) =&gt; { %&gt;
+        &lt;p&gt;
+          &lt;a href=&quot;/listings/&lt;%= listing._id %&gt;&quot;&gt;
+            &lt;%= listing.streetAddress %&gt;, &lt;%= listing.city %&gt;
+          &lt;/a&gt;
+        &lt;/p&gt;
+      &lt;% }) %&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<h2>2. Compare the searches</h2>
+<p>We already know the visitor&#39;s ID. Look closely at the two keys we search.</p>
+<pre><code class="language-javascript">const myListings = await Listing.find({ owner: req.session.user._id })
+const myFavorites = await Listing.find({ favoritedByUsers: req.session.user._id })
+</code></pre>
+<p>In the first query, MongoDB compares the ID with <strong>one value</strong>. In the second, it finds documents where the array <strong>contains</strong> that ID. We can read the relationship in both directions without adding another array to User.</p>
+<h2>3. Connect the existing Dashboard</h2>
+<p>The starter routes Dashboard to <code>authCtrl.showDashboard</code>. In <code>controllers/auth.js</code> import Listing at the top.</p>
+<pre><code class="language-javascript">const Listing = require(&#39;../models/listing&#39;)
+</code></pre>
+<p>Replace only <code>showDashboard</code>. Leave it in <code>module.exports</code>. No route changes are needed.</p>
+<pre><code class="language-javascript">const showDashboard = async (req, res) =&gt; {
+  const myListings = await Listing.find({ owner: req.session.user._id })
+  const myFavorites = await Listing.find({ favoritedByUsers: req.session.user._id })
+  res.render(&#39;dashboard.ejs&#39;, { myListings, myFavorites })
+}
+</code></pre>
+<p>Keeping the function here is a small change to the starter. A larger team could move all profile actions to a separate controller later.</p>
+<h2>🎓 You Do</h2>
+<p>Sign in as Sara. Create a home, then save one of Fatima&#39;s homes. Open Dashboard and follow both links. Remove the favorite and return to Dashboard. The first list should stay the same. The second should show its empty message.</p>
+<hr>
+<hr>
+<h2>❓❓🙋‍♀️ Does a saved home have to belong to the visitor?</h2>
+<p>➡ No. One search uses <code>owner</code>. The other searches <code>favoritedByUsers</code>. A home can appear in either list or both.</p>
+<hr>
+<hr>
+<hr>
+<p>← <a href="#favorites">Favorites</a>   ·   <a href="#home">All lessons</a>   ·   <a href="#embedding">Embedding and referencing</a> →</p>
+</article>
+<article id="embedding" hidden><div class="eyebrow">Open House &nbsp; / &nbsp; 17 of 19</div><h1>Embedding and referencing</h1><p><a href="#home">Open House</a></p>
+<p><strong>Learning objective:</strong> By the end of this lesson, students will be able to explain when to embed a small group of records and when to store references.</p>
+<p>Sara opens the Saar villa. She wants to ask whether covered parking is included. Everyone who views the home should be able to read the question. We need the text and the name of the person who asked it.</p>
+<h2>Two possible designs</h2>
+<p>Imagine opening the listing in Compass. The IDs below are short labels for this example.</p>
+<p><strong>A. Reference a question stored separately.</strong> A questions collection could contain a document like this.</p>
+<pre><code class="language-json">{
+  &quot;_id&quot;: &quot;Q1&quot;,
+  &quot;listing&quot;: &quot;L1&quot;,
+  &quot;text&quot;: &quot;Is covered parking included?&quot;,
+  &quot;author&quot;: &quot;U2&quot;
+}
+</code></pre>
+<p>We would look up questions for L1 when we need them. This is useful if a support team needs a queue of questions across many properties.</p>
+<p><strong>B. Embed the question inside the listing.</strong> Here is a shortened listing with an array of small documents.</p>
+<pre><code class="language-json">{
+  &quot;_id&quot;: &quot;L1&quot;,
+  &quot;city&quot;: &quot;Saar&quot;,
+  &quot;owner&quot;: &quot;U1&quot;,
+  &quot;favoritedByUsers&quot;: [&quot;U2&quot;, &quot;U3&quot;],
+  &quot;questions&quot;: [
+    {
+      &quot;text&quot;: &quot;Is covered parking included?&quot;,
+      &quot;author&quot;: &quot;U2&quot;
+    }
+  ]
+}
+</code></pre>
+<p>The question text now lives with the listing. The author still points to a separate User.</p>
+<h2>Which design fits our app?</h2>
+<p>MongoDB&#39;s document model favors <strong>embedding</strong> when small pieces of data belong together and we usually read them together. For our practice app, we expect a short conversation for each listing. Loading the listing also brings back its question text. Looking up author names still needs the User references.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Consideration</th>
+<th>Embed the data</th>
+<th>Store references</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Where we read it</td>
+<td>Usually with its parent</td>
+<td>On its own or on many screens</td>
+</tr>
+<tr>
+<td>Who uses it</td>
+<td>One parent</td>
+<td>Several documents share the same record</td>
+</tr>
+<tr>
+<td>How much there is</td>
+<td>A small, predictable amount</td>
+<td>A list that could grow very large</td>
+</tr>
+<tr>
+<td>What happens on deletion</td>
+<td>It can disappear with the parent</td>
+<td>It needs a separate lifetime or review</td>
+</tr>
+<tr>
+<td>Open House example</td>
+<td>Question text inside a listing</td>
+<td>Account shared across several listings</td>
+</tr>
+</tbody></table></div>
+<p>A <strong>one-to-many</strong> relationship describes the count. It does not decide where to store the records. A user can own many listings and we reference the user. A listing can contain many questions and we embed those questions.</p>
+<p>If you know SQL, a common approach would be a separate <code>questions</code> table with <code>listing_id</code> and <code>author_id</code>. In our MongoDB version, the question&#39;s position inside the listing tells us which home it belongs to.</p>
+<h2>Update the ERD</h2>
+<p><img src="assets/erd-3.svg" alt="A listing contains zero or more questions. Each question has one author. A user may ask many questions."></p>
+<p><em>AI-assisted diagram. A listing contains zero or more questions. Each question has one author. A user may ask many questions.</em></p>
+<p>Read the blue box as part of Listing. The blue line points back to the User who asked. This is a <strong>mixed design</strong>. We embed the question and reference its author.</p>
+<blockquote>
+<p>💡 Our classroom app limits the length of one question. It does not cap the number of questions or favorites. If a listing could get thousands of either, use a separate collection and load a page of results at a time. <a href="https://www.mongodb.com/docs/manual/data-modeling/design-antipatterns/unbounded-arrays/">MongoDB explains the cost of growing arrays</a>.</p>
+</blockquote>
+<h2>🎓 You Do</h2>
+<p>Sketch where you would save the following data. For each choice, explain who needs it and how often it changes.</p>
+<ol>
+<li>Three room measurements for one flat.</li>
+<li>An estate agent&#39;s phone number shared across 30 properties.</li>
+<li>A history of every viewing appointment that the office must keep after a listing is removed.</li>
+</ol>
+<details>
+<summary><strong>💡 Compare the design choices</strong></summary>
+
+<ol>
+<li><strong>Embed the measurements.</strong> They are short and belong to one property.</li>
+<li><strong>Reference the agent.</strong> One phone number can change without editing 30 listings.</li>
+<li><strong>Use separate appointment records.</strong> Keep the history independently. Store the listing ID and any details the office must retain, since a deleted record cannot be looked up later.</li>
+</ol>
+</details>
+
+<hr>
+<p>← <a href="#dashboard">My listings and favorites</a>   ·   <a href="#home">All lessons</a>   ·   <a href="#questions">Questions inside a listing</a> →</p>
+</article>
+<article id="questions" hidden><div class="eyebrow">Open House &nbsp; / &nbsp; 18 of 19</div><h1>Questions inside a listing</h1><p><a href="#home">Open House</a></p>
+<p><strong>Learning objective:</strong> By the end of this lesson, students will be able to save a question in a listing and show who asked it.</p>
+<h2>1. Start with Show</h2>
+<p>Under Favorites, still inside <code>main</code>, add this section in <code>views/listings/show.ejs</code>. The form belongs to signed-in members. Everyone can read the questions. Wait to refresh until the schema is in place.</p>
+<pre><code class="language-html">&lt;section&gt;
+  &lt;h2&gt;Questions&lt;/h2&gt;
+  &lt;% if (user) { %&gt;
+    &lt;form class=&quot;panel&quot; action=&quot;/listings/&lt;%= foundListing._id %&gt;/questions&quot; method=&quot;POST&quot;&gt;
+      &lt;label for=&quot;text&quot;&gt;Ask about this property&lt;/label&gt;
+      &lt;textarea id=&quot;text&quot; name=&quot;text&quot; rows=&quot;3&quot; maxlength=&quot;300&quot; required&gt;&lt;/textarea&gt;
+      &lt;button type=&quot;submit&quot;&gt;Post question&lt;/button&gt;
+    &lt;/form&gt;
+  &lt;% } else { %&gt;
+    &lt;p&gt;&lt;a href=&quot;/auth/signin&quot;&gt;Sign in to ask a question&lt;/a&gt;&lt;/p&gt;
+  &lt;% } %&gt;
+
+  &lt;% if (foundListing.questions.length === 0) { %&gt;
+    &lt;p&gt;No questions yet.&lt;/p&gt;
+  &lt;% } %&gt;
+  &lt;% foundListing.questions.forEach((question) =&gt; { %&gt;
+    &lt;article&gt;
+      &lt;% if (question.author) { %&gt;
+        &lt;h3&gt;&lt;%= question.author.username %&gt;&lt;/h3&gt;
+      &lt;% } else { %&gt;
+        &lt;h3&gt;Former member&lt;/h3&gt;
+      &lt;% } %&gt;
+      &lt;p&gt;&lt;%= question.text %&gt;&lt;/p&gt;
+    &lt;/article&gt;
+  &lt;% }) %&gt;
+&lt;/section&gt;
+</code></pre>
+<p>The form sends one field, <code>text</code>. The route will tell us which listing receives the question. The session will tell us who wrote it. <code>&lt;%= question.text %&gt;</code> prints the text with HTML characters escaped.</p>
+<h2>2. Reuse the form and card styles</h2>
+<p>In <code>public/style.css</code>, extend these three existing selectors. Keep the declarations inside their braces exactly as they are.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Find</th>
+<th>Replace with</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>input, button</code></td>
+<td><code>input, button, textarea</code></td>
+</tr>
+<tr>
+<td><code>input</code> on its own</td>
+<td><code>input, textarea</code></td>
+</tr>
+<tr>
+<td><code>a:focus, button:focus, input:focus</code></td>
+<td><code>a:focus, button:focus, input:focus, textarea:focus</code></td>
+</tr>
+</tbody></table></div>
+<p>Append the following rules for the gap between questions and the author line.</p>
+<pre><code class="language-css">section form, section article {
+  margin-bottom: var(--space-sm);
+}
+
+h3 {
+  font-size: 1rem;
+  color: var(--color-muted);
+  margin: 0 0 var(--space-xs);
+}
+</code></pre>
+<p>The question uses an <code>article</code>. It gets the same border and spacing as a listing. Only an article <strong>inside</strong> <code>.cards</code> gets the small card width.</p>
+<h2>3. Define one question</h2>
+<p>In <code>models/listing.js</code> put this <strong>above</strong> <code>const listingSchema</code>. We have to define the question before we can use it in another schema.</p>
+<pre><code class="language-javascript">const questionSchema = new mongoose.Schema({
+  text: { type: String, required: true, trim: true, maxlength: 300 },
+  author: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: &#39;User&#39;,
+    required: true
+  }
+}, { timestamps: true })
+</code></pre>
+<p>Add a comma after <code>favoritedByUsers</code>. Add the next line inside <code>listingSchema</code>.</p>
+<pre><code class="language-javascript">  questions: [questionSchema]
+</code></pre>
+<p>The square brackets mean many items. The item inside the brackets decides what each one stores.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Array contents</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>favoritedByUsers</code></td>
+<td>IDs that point to users</td>
+</tr>
+<tr>
+<td><code>questions</code></td>
+<td>Small documents with their own text and an author ID</td>
+</tr>
+</tbody></table></div>
+<p>We need a schema for the shape of one question. We save it through Listing, so there is no separate Question model here.</p>
+<details>
+<summary><strong>💡 Compare the complete model</strong></summary>
+
+<p><strong><code>models/listing.js</code></strong></p>
+<pre><code class="language-javascript">const mongoose = require(&#39;mongoose&#39;)
+
+const questionSchema = new mongoose.Schema({
+  text: { type: String, required: true, trim: true, maxlength: 300 },
+  author: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: &#39;User&#39;,
+    required: true
+  }
+}, { timestamps: true })
+
+const listingSchema = new mongoose.Schema({
+  streetAddress: { type: String, required: true, trim: true },
+  city: { type: String, required: true, trim: true },
+  price: { type: Number, required: true, min: 0 },
+  size: { type: Number, required: true, min: 1 },
+  image: { type: String, default: &#39;&#39; },
+  owner: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: &#39;User&#39;,
+    required: true
+  },
+  favoritedByUsers: [{
+    type: mongoose.Schema.Types.ObjectId,
+    ref: &#39;User&#39;
+  }],
+  questions: [questionSchema]
+}, { timestamps: true })
+
+const Listing = mongoose.model(&#39;Listing&#39;, listingSchema)
+
+module.exports = Listing
+</code></pre>
+</details>
+
+<p><strong>Check</strong> an existing Show page. Mongoose supplies an empty array when the field is missing. You should see <strong>No questions yet.</strong></p>
+<h2>4. Save a question</h2>
+<p>Run <code>touch controllers/questions.js</code>. Add the following code.</p>
+<pre><code class="language-javascript">const Listing = require(&#39;../models/listing&#39;)
+
+const create = async (req, res) =&gt; {
+  const foundListing = await Listing.findById(req.params.listingId)
+  if (!foundListing) {
+    return res.status(404).render(&#39;error.ejs&#39;, {
+      message: &#39;Listing unavailable.&#39;
+    })
+  }
+
+  if (!req.body.text || req.body.text.trim() === &#39;&#39;) {
+    return res.status(400).render(&#39;error.ejs&#39;, {
+      message: &#39;Please enter a question.&#39;
+    })
+  }
+
+  const questionData = {
+    text: req.body.text,
+    author: req.session.user._id
+  }
+
+  foundListing.questions.push(questionData)
+  await foundListing.save()
+  res.redirect(`/listings/${req.params.listingId}`)
+}
+
+module.exports = { create }
+</code></pre>
+<p>Read the last three steps aloud. <strong>Push</strong> adds one item to the array in memory. <strong>Save</strong> writes the parent listing and its embedded questions to MongoDB. <strong>Redirect</strong> tells the browser to request the updated page.</p>
+<p>The browser catches a blank field. A string of spaces can still reach the server. <code>trim()</code> lets us catch that too.</p>
+<h2>5. Connect the form</h2>
+<p>In <code>server.js</code> import the controller beside the others.</p>
+<pre><code class="language-javascript">const questionsCtrl = require(&#39;./controllers/questions&#39;)
+</code></pre>
+<p>Add this protected route below the Favorites routes.</p>
+<pre><code class="language-javascript">app.post(&#39;/listings/:listingId/questions&#39;, isSignedIn, questionsCtrl.create)
+</code></pre>
+<h2>6. Display the author&#39;s name</h2>
+<p>In <code>controllers/listings.js</code>, replace just the lookup at the start of <code>show</code>. Keep the missing-listing check, both flags and the render call.</p>
+<pre><code class="language-javascript">  const foundListing = await Listing.findById(req.params.listingId)
+    .populate(&#39;owner&#39;, &#39;username&#39;)
+    .populate(&#39;questions.author&#39;, &#39;username&#39;)
+</code></pre>
+<p>Read <code>questions.author</code> from left to right. Go into the questions array, then look up each author. The text is already in the listing.</p>
+<details>
+<summary><strong>💡 Check the final Show function</strong></summary>
+
+<p><strong><code>controllers/listings.js</code></strong></p>
+<pre><code class="language-javascript">const show = async (req, res) =&gt; {
+  const foundListing = await Listing.findById(req.params.listingId)
+    .populate(&#39;owner&#39;, &#39;username&#39;)
+    .populate(&#39;questions.author&#39;, &#39;username&#39;)
+  if (!foundListing) {
+    return res.status(404).render(&#39;error.ejs&#39;, {
+      message: &#39;Listing unavailable.&#39;
+    })
+  }
+
+  let isOwner = false
+  if (req.session.user &amp;&amp; foundListing.owner) {
+    isOwner = foundListing.owner._id.equals(req.session.user._id)
+  }
+
+  let userHasFavorited = false
+  if (req.session.user) {
+    foundListing.favoritedByUsers.forEach((userId) =&gt; {
+      if (userId.equals(req.session.user._id)) {
+        userHasFavorited = true
+      }
+    })
+  }
+
+  res.render(&#39;listings/show.ejs&#39;, {
+    foundListing,
+    isOwner,
+    userHasFavorited
+  })
+}
+</code></pre>
+</details>
+
+<h2>7. Reuse our alert for invalid requests</h2>
+<p>A mistyped ID can cause an error before <code>findById</code> returns anything. A valid ID with no matching listing returns <code>null</code> instead. Our earlier <code>if (!foundListing)</code> handles the second case.</p>
+<p>Put these two handlers <strong>after all routes and before the server listening section</strong> in <code>server.js</code>. Keep future routes above them.</p>
+<pre><code class="language-javascript">app.use((req, res) =&gt; {
+  res.status(404).render(&#39;error.ejs&#39;, { message: &#39;Page unavailable.&#39; })
+})
+
+app.use((error, req, res, next) =&gt; {
+  if (error.name === &#39;CastError&#39; || error.name === &#39;ValidationError&#39;) {
+    return res.status(400).render(&#39;error.ejs&#39;, {
+      message: &#39;Check the address or form values and try again.&#39;
+    })
+  }
+  console.error(error.message)
+  res.status(500).render(&#39;error.ejs&#39;, {
+    message: &#39;Something went wrong. Please try again.&#39;
+  })
+})
+</code></pre>
+<p>The first handles unmatched URLs. Express 5 sends a rejected async route to the error handler with four parameters. Keep <code>next</code> there so Express recognizes the handler. We display a short message and keep unexpected details in the terminal.</p>
+<h2>🎓 You Do</h2>
+<ol>
+<li>Post <strong>Is covered parking included?</strong> as Sara. Open the same listing as Fatima and post a second question.</li>
+<li>Inspect the listing in Compass. Expand <code>questions</code>. Find two text values and two different author IDs.</li>
+<li>Sign out. Both questions should still be visible. The form should be hidden.</li>
+<li>Open another home. The two questions should stay on the first home.</li>
+<li>Open <code>/listings/bad-id</code>. Check that the shared alert appears. Then try an unknown URL like <code>/missing</code>.</li>
+</ol>
+<hr>
+<hr>
+<h2>❓❓🙋‍♀️ Which document do we save after adding a question?</h2>
+<p>➡ The parent Listing. <code>await foundListing.save()</code> also saves its embedded questions.</p>
+<hr>
+<hr>
+<hr>
+<p>← <a href="#embedding">Embedding and referencing</a>   ·   <a href="#home">All lessons</a>   ·   <a href="#formatting-currency">Formatting currency</a> →</p>
+</article>
+<article id="formatting-currency" hidden><div class="eyebrow">Open House &nbsp; / &nbsp; 19 of 19</div><h1>Formatting currency</h1><p><a href="#home">Open House</a></p>
+<p><strong>Learning objective:</strong> By the end of this lesson, students will be able to use one formatter in two views while keeping price numeric.</p>
+<p>A buyer can read <strong>BHD 87,500.000</strong> more easily than <strong>87500</strong>. The Edit form still needs a plain number. We can keep one numeric price in MongoDB and change how it appears on screen.</p>
+<h2>1. Try it in the browser console</h2>
+<pre><code class="language-javascript">const priceFormatter = new Intl.NumberFormat(&#39;en-BH&#39;, {
+  style: &#39;currency&#39;,
+  currency: &#39;BHD&#39;
+})
+
+console.log(priceFormatter.format(87500))
+console.log(priceFormatter.format(90000.125))
+</code></pre>
+<p><code>Intl.NumberFormat</code> is built into JavaScript. <code>en-BH</code> asks for English formatting for Bahrain. <code>BHD</code> sets the currency to Bahraini dinars. The default currency format includes three decimal places. Spacing can vary by environment.</p>
+<h2>2. Format the price on Show</h2>
+<p>In <code>views/listings/show.ejs</code> replace the heading that displays the price. Remove the old <code>BHD</code> after the EJS tag. The formatter supplies it.</p>
+<pre><code class="language-html">&lt;h2&gt;&lt;%= priceFormatter.format(foundListing.price) %&gt;&lt;/h2&gt;
+</code></pre>
+<h2>3. Share a formatter</h2>
+<p>In <code>server.js</code> above the first route add these lines. Then reload Show.</p>
+<pre><code class="language-javascript">const priceFormatter = new Intl.NumberFormat(&#39;en-BH&#39;, {
+  style: &#39;currency&#39;,
+  currency: &#39;BHD&#39;
+})
+app.locals.priceFormatter = priceFormatter
+</code></pre>
+<p><code>app.locals</code> makes one shared value available to every view. This formatter stays the same for all visitors. The starter uses <code>res.locals.user</code> for a value that can change with each request.</p>
+<p><strong>Keep New and Edit numeric.</strong> A browser number input expects values like <code>90000.125</code>. A formatted currency string belongs in the text on the page. For an app that actually charges money, plan exact arithmetic, for example by storing whole fils.</p>
+<h2>🎓 You Do</h2>
+<p>Update the price paragraph in <code>views/listings/index.ejs</code>. In the loop the variable is <code>listing</code>. On Show it is <code>foundListing</code>.</p>
+<details>
+<summary><strong>💡 View the Index solution</strong></summary>
+
+<pre><code class="language-html">&lt;p&gt;&lt;strong&gt;&lt;%= priceFormatter.format(listing.price) %&gt;&lt;/strong&gt;&lt;/p&gt;
+</code></pre>
+</details>
+
+<p>Edit a home and save <code>90000.125</code>. Check Index, Show and Edit. Expect the same amount in all three places. Compass should still show a number.</p>
+<p><img src="assets/property.png" alt="Completed property page with the formatted price, owner badge, favorite count and an embedded question"></p>
+<h2>Final walkthrough</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>As…</th>
+<th>Try…</th>
+<th>Expect…</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A guest</td>
+<td>Open Index and Show</td>
+<td>Public details and questions</td>
+</tr>
+<tr>
+<td>Fatima</td>
+<td>Create and edit a home</td>
+<td>Your listing badge, new price and the same ID</td>
+</tr>
+<tr>
+<td>Sara</td>
+<td>Open Fatima&#39;s Edit URL</td>
+<td>An alert and no changes</td>
+</tr>
+<tr>
+<td>Sara</td>
+<td>Save the home and ask about parking</td>
+<td>A Dashboard link and a question with your name</td>
+</tr>
+<tr>
+<td>Fatima</td>
+<td>Read the question</td>
+<td>Sara&#39;s name, plus your own Edit and Delete controls</td>
+</tr>
+<tr>
+<td>Sara</td>
+<td>Remove the favorite</td>
+<td>Your Dashboard updates and the question remains</td>
+</tr>
+<tr>
+<td>Fatima</td>
+<td>Delete a disposable listing with a test question</td>
+<td>The listing and its questions disappear. Both accounts remain</td>
+</tr>
+</tbody></table></div>
+<p>Check one narrow window and one wide window. Use Tab to reach the main controls. Make sure the links wrap, the photos stay in their cards and the active control has a visible outline.</p>
+<pre><code class="language-bash">git status
+git add .
+git commit -m &quot;Connect owners, favorites and questions and format BHD prices&quot;
+</code></pre>
+<hr>
+<p>← <a href="#questions">Questions inside a listing</a>   ·   <a href="#home">All lessons</a>   ·   <a href="#references">Reference materials</a> →</p>
+</article>
+<article id="sample-properties" hidden><div class="eyebrow">Open House &nbsp; / &nbsp; Resources</div><h1>Sample properties</h1><p><strong>These examples are optional.</strong> Use your own fictional listings and public property image URLs if you prefer. You can also leave the photo field blank.</p>
+<p>These are practice addresses and prices in Bahrain. The Pexels photos were taken in Dubai. They illustrate the property types. They do not show these fictional addresses.</p>
+<h2>Try Create</h2>
+<p>Type the numbers without commas, currency labels or units. Use the letter in the last column to find the matching photo below.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Street address</th>
+<th>City</th>
+<th align="right">Price (BHD)</th>
+<th align="right">Size (m²)</th>
+<th>Photo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Flat 12, Road 1702</td>
+<td>Manama</td>
+<td align="right">87500</td>
+<td align="right">112</td>
+<td>A</td>
+</tr>
+<tr>
+<td>Villa 8, Road 2710</td>
+<td>Saar</td>
+<td align="right">215000</td>
+<td align="right">310</td>
+<td>B</td>
+</tr>
+<tr>
+<td>House 24, Road 411</td>
+<td>Riffa</td>
+<td align="right">164000</td>
+<td align="right">241</td>
+<td>C</td>
+</tr>
+<tr>
+<td>Flat 5, Road 2204</td>
+<td>Muharraq</td>
+<td align="right">72000</td>
+<td align="right">94</td>
+<td>D</td>
+</tr>
+<tr>
+<td>House 17, Road 507</td>
+<td>Isa Town</td>
+<td align="right">129500</td>
+<td align="right">178</td>
+<td>Leave blank</td>
+</tr>
+</tbody></table></div>
+<h2>Try Update</h2>
+<ul>
+<li>In Manama, change <code>87500</code> to <code>90000.125</code>. Confirm the ID stays the same.</li>
+<li>In Saar, change the size to <code>325</code> and replace the photo with C.</li>
+<li>In Riffa, clear the URL. Look for <strong>Photo coming soon</strong>.</li>
+<li>In Isa Town, add photo D. Refresh and check that the photo is still there.</li>
+</ul>
+<h2>Copy a direct URL</h2>
+<p>Copy the whole line from a box below into <strong>Photo URL</strong>. The Pexels credit link opens a webpage. The link starting with <code>images.pexels.com</code> supplies the picture itself. If a photo is blocked on your network, leave the input blank and continue.</p>
+<h3>A · Skyline apartment</h3>
+<p><a href="https://images.pexels.com/photos/32418264/pexels-photo-32418264.jpeg?auto=compress&cs=tinysrgb&w=900">Open image</a> · <a href="https://www.pexels.com/photo/modern-luxury-apartment-with-city-skyline-view-32418264/">Pexels photo by Kailas Prasad</a></p>
+<pre><code class="language-text">https://images.pexels.com/photos/32418264/pexels-photo-32418264.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900
+</code></pre>
+<h3>B · Modern villa and pool</h3>
+<p><a href="https://images.pexels.com/photos/10647324/pexels-photo-10647324.jpeg?auto=compress&cs=tinysrgb&w=900">Open image</a> · <a href="https://www.pexels.com/photo/white-and-brown-concrete-building-near-the-swimming-pool-10647324/">Pexels photo by Abid Ali</a></p>
+<pre><code class="language-text">https://images.pexels.com/photos/10647324/pexels-photo-10647324.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900
+</code></pre>
+<h3>C · Pool and courtyard</h3>
+<p><a href="https://images.pexels.com/photos/34378029/pexels-photo-34378029.jpeg?auto=compress&cs=tinysrgb&w=900">Open image</a> · <a href="https://www.pexels.com/photo/luxury-poolside-oasis-in-modern-dubai-villa-34378029/">Pexels photo by Rana Matloob Hussain</a></p>
+<pre><code class="language-text">https://images.pexels.com/photos/34378029/pexels-photo-34378029.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900
+</code></pre>
+<h3>D · Apartment exterior</h3>
+<p><a href="https://images.pexels.com/photos/16563223/pexels-photo-16563223.jpeg?auto=compress&cs=tinysrgb&w=900">Open image</a> · <a href="https://www.pexels.com/photo/minimalist-architecture-design-16563223/">Pexels photo by aboodi vesakaran</a></p>
+<pre><code class="language-text">https://images.pexels.com/photos/16563223/pexels-photo-16563223.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900
+</code></pre>
+<p><a href="#listing-create">Back to Create</a> · <a href="#listing-update">Back to Update</a> · <a href="#home">Module home</a></p>
+</article>
+<article id="references" hidden><div class="eyebrow">Open House &nbsp; / &nbsp; Resources</div><h1>References</h1><h2>Quick links</h2>
+<ul>
+<li><a href="#sample-properties">Optional property data and photo credits</a></li>
+<li><a href="#listings">Listing route chart</a></li>
+<li><a href="assets/erd-1.svg">Ownership ERD</a> · <a href="assets/erd-2.svg">Favorites ERD</a> · <a href="assets/erd-3.svg">Questions ERD</a></li>
+<li><a href="assets/logo.svg">Open House logo and favicon</a> · AI-assisted design, built as an editable SVG for this lesson.</li>
+</ul>
+<h2>Where to look when something breaks</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>First check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Navbar or CSS missing</td>
+<td>Check the relative include path. Visit <code>/style.css</code> directly.</td>
+</tr>
+<tr>
+<td>Old tab icon</td>
+<td>Open <code>/logo.svg</code> directly, then reopen the tab.</td>
+</tr>
+<tr>
+<td><code>Cannot GET /auth/sign-in</code></td>
+<td>The current starter uses <code>/auth/signin</code>. Check the action and href.</td>
+</tr>
+<tr>
+<td><code>CastError</code> when opening New</td>
+<td>Register <code>/listings/new</code> before <code>/listings/:listingId</code>.</td>
+</tr>
+<tr>
+<td>Form submits but the field is missing</td>
+<td>Compare <code>name</code>, <code>req.body</code> and the schema.</td>
+</tr>
+<tr>
+<td>Edit creates another property</td>
+<td>Check the ID and <code>?_method=PUT</code> in the form action.</td>
+</tr>
+<tr>
+<td>Owner name missing</td>
+<td>Check the database name, saved <code>owner</code> ID and <code>populate</code> in this controller.</td>
+</tr>
+<tr>
+<td>Guest gets a property error</td>
+<td>Check for <code>user</code> before reading <code>user._id</code>.</td>
+</tr>
+<tr>
+<td><code>userHasFavorited is not defined</code></td>
+<td>Pass it from <code>show</code> to <code>res.render</code> along with <code>foundListing</code> and <code>isOwner</code>.</td>
+</tr>
+<tr>
+<td>Questions appear with no author name</td>
+<td>Populate <code>questions.author</code> in <code>show</code>.</td>
+</tr>
+<tr>
+<td>Button spins forever</td>
+<td>Confirm the action ends with <code>res.render</code> or <code>res.redirect</code>. Check the terminal for an error.</td>
+</tr>
+</tbody></table></div>
+<h2>CSS guide in this project</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Where we apply it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Choose a small palette and repeat spacing</td>
+<td><a href="#navigation">Theme, gradient and width</a></td>
+</tr>
+<tr>
+<td>Line up links and organize text</td>
+<td><a href="#navigation">Navbar, headings and banner</a></td>
+</tr>
+<tr>
+<td>Make controls readable with a keyboard</td>
+<td><a href="#forms-and-feedback">Labels, focus and alerts</a></td>
+</tr>
+<tr>
+<td>Keep photos and card edges consistent</td>
+<td><a href="#listing-index">Flexbox cards and badges</a></td>
+</tr>
+<tr>
+<td>Show full-size photos on a detail page</td>
+<td><a href="#listing-show">Show</a></td>
+</tr>
+<tr>
+<td>Distinguish destructive actions</td>
+<td><a href="#listing-delete">Delete</a></td>
+</tr>
+<tr>
+<td>Bring new controls into the same design</td>
+<td><a href="#questions">Question form</a></td>
+</tr>
+</tbody></table></div>
+<h2>Documentation</h2>
+<ul>
+<li><a href="https://developers.google.com/fonts/docs/css2">Google Fonts CSS API</a> and <a href="https://fonts.google.com/specimen/DM+Sans">DM Sans</a></li>
+<li>MDN on <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties">CSS variables</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Wrapping_items">Flexbox wrapping</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/gradient/linear-gradient">linear gradients</a> and <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@keyframes">keyframes</a></li>
+<li><a href="https://expressjs.com/en/guide/routing.html">Express routing</a>, <a href="https://expressjs.com/en/guide/error-handling/">error handling</a> and <a href="https://ejs.co/#docs">EJS includes</a></li>
+<li>Mongoose on <a href="https://mongoosejs.com/docs/schematypes.html">schema types</a>, <a href="https://mongoosejs.com/docs/validation.html">validation</a>, <a href="https://mongoosejs.com/docs/populate.html">population</a> and <a href="https://mongoosejs.com/docs/subdocs.html">subdocuments</a></li>
+<li>MongoDB on <a href="https://www.mongodb.com/docs/manual/data-modeling/best-practices/">data modeling</a>, <a href="https://www.mongodb.com/docs/manual/data-modeling/design-antipatterns/unbounded-arrays/">unbounded arrays</a>, <a href="https://www.mongodb.com/docs/manual/reference/operator/update/addToSet/"><code>$addToSet</code></a> and <a href="https://www.mongodb.com/docs/manual/reference/operator/update/pull/"><code>$pull</code></a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat">MDN on Intl.NumberFormat</a></li>
+</ul>
+<p><a href="#home">Module home</a></p>
+</article>
+</main>
+<script>
+const menuElement = document.querySelector('#menu')
+const navElement = document.querySelector('nav')
+const articleElements = document.querySelectorAll('article')
+function closeMenu() {
+  navElement.classList.remove('open')
+  menuElement.setAttribute('aria-expanded', 'false')
+}
+function readPage() {
+  const id = location.hash.slice(1)
+  let currentElement = document.getElementById(id)
+  if (!currentElement || currentElement.tagName !== 'ARTICLE') currentElement = document.getElementById('home')
+  articleElements.forEach((articleElement) => {
+    articleElement.hidden = articleElement !== currentElement
+  })
+  navElement.querySelectorAll('a').forEach((linkElement) => {
+    if (linkElement.hash === '#' + currentElement.id) {
+      linkElement.setAttribute('aria-current','page')
+      linkElement.scrollIntoView({block:'nearest'})
+    } else {
+      linkElement.removeAttribute('aria-current')
+    }
+  })
+  document.title = currentElement.querySelector('h1').textContent + ' · Unit 2'
+  closeMenu()
+  window.scrollTo(0,0)
+}
+menuElement.addEventListener('click', () => {
+  const open = navElement.classList.toggle('open')
+  menuElement.setAttribute('aria-expanded', String(open))
+})
+navElement.addEventListener('click',closeMenu)
+window.addEventListener('hashchange', readPage)
+readPage()
+</script>
+</body></html>

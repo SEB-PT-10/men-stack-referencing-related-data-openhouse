@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="368" viewBox="0 0 1000 368" font-family="Arial, sans-serif">
+<rect x="0" y="0" width="1000" height="368" fill="#f7f6f1" stroke="none" stroke-width="2" rx="14"/>
+<text x="26" y="39" fill="#104943" font-size="25" font-weight="700" text-anchor="start">01    Ownership</text>
+<text x="974" y="37" fill="#475f5a" font-size="17" font-weight="400" text-anchor="end">1 = exactly one    •    0..* = zero or more</text>
+<rect x="26" y="66" width="270" height="244" fill="white" stroke="#bbcec6" stroke-width="2" rx="14"/>
+<rect x="26" y="66" width="270" height="51" fill="#104943" stroke="none" stroke-width="2" rx="14"/>
+<rect x="26" y="93" width="270" height="24" fill="#104943" stroke="none" stroke-width="2" rx="0"/>
+<text x="44" y="99" fill="white" font-size="23" font-weight="700" text-anchor="start">User</text>
+<rect x="596" y="66" width="378" height="276" fill="white" stroke="#bbcec6" stroke-width="2" rx="14"/>
+<rect x="596" y="66" width="378" height="51" fill="#104943" stroke="none" stroke-width="2" rx="14"/>
+<rect x="596" y="93" width="378" height="24" fill="#104943" stroke="none" stroke-width="2" rx="0"/>
+<text x="614" y="99" fill="white" font-size="23" font-weight="700" text-anchor="start">Listing</text>
+<text x="44" y="151" fill="#104943" font-size="19" font-weight="700" text-anchor="start">_id</text>
+<text x="278" y="151" fill="#536763" font-size="18" font-weight="400" text-anchor="end">ObjectId</text>
+<text x="44" y="185" fill="#104943" font-size="19" font-weight="700" text-anchor="start">username</text>
+<text x="278" y="185" fill="#536763" font-size="18" font-weight="400" text-anchor="end">String</text>
+<text x="44" y="219" fill="#104943" font-size="19" font-weight="700" text-anchor="start">password</text>
+<text x="278" y="219" fill="#536763" font-size="18" font-weight="400" text-anchor="end">hash</text>
+<text x="614" y="151" fill="#104943" font-size="18" font-weight="700" text-anchor="start">_id</text>
+<text x="954" y="151" fill="#536763" font-size="18" font-weight="400" text-anchor="end">ObjectId</text>
+<text x="614" y="183" fill="#104943" font-size="18" font-weight="700" text-anchor="start">city, streetAddress</text>
+<text x="954" y="183" fill="#536763" font-size="18" font-weight="400" text-anchor="end">String</text>
+<text x="614" y="215" fill="#104943" font-size="18" font-weight="700" text-anchor="start">price, size</text>
+<text x="954" y="215" fill="#536763" font-size="18" font-weight="400" text-anchor="end">Number</text>
+<text x="614" y="247" fill="#104943" font-size="18" font-weight="700" text-anchor="start">image</text>
+<text x="954" y="247" fill="#536763" font-size="18" font-weight="400" text-anchor="end">String</text>
+<text x="44" y="291" fill="#104943" font-size="17" font-weight="700" text-anchor="start">As an owner</text>
+<rect x="612" y="264" width="346" height="46" fill="#e0f1ea" stroke="none" stroke-width="2" rx="9"/>
+<text x="624" y="294" fill="#104943" font-size="19" font-weight="700" text-anchor="start">owner</text>
+<text x="946" y="294" fill="#104943" font-size="18" font-weight="400" text-anchor="end">User ID</text>
+<path d="M296 287H596 M296 281v12 M596 281v12" fill="none" stroke="#104943" stroke-width="3"/>
+<text x="310" y="275" fill="#104943" font-size="18" font-weight="700" text-anchor="start">1</text>
+<text x="446" y="275" fill="#104943" font-size="19" font-weight="700" text-anchor="middle">owns</text>
+<text x="582" y="275" fill="#104943" font-size="18" font-weight="700" text-anchor="end">0..*</text>
+</svg>
